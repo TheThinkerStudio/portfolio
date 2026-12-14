@@ -4,312 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trương Công Quốc — Designer & Video Editor</title>
-<meta name="description" content="Portfolio của Trương Công Quốc: thiết kế key visual, nhận diện thương hiệu và dựng video quảng cáo tại TP. Hồ Chí Minh.">
+<meta name="description" content="Portfolio của Trương Công Quốc: dựng video quảng cáo, motion, key visual sự kiện và nhận diện thương hiệu tại TP. Hồ Chí Minh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --screen:#141110;   /* phòng chiếu */
-  --panel:#211b17;    /* espresso */
-  --ivory:#ede6da;    /* ánh máy chiếu */
-  --taupe:#9c8e7e;
-  --tungsten:#e2b86b; /* đèn sợi đốt */
-  --line:rgba(237,230,218,.14);
-  --serif:"Cormorant Garamond",Georgia,serif;
-  --sans:"Be Vietnam Pro",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--screen);color:var(--ivory);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
-.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-
-/* ---------- nav ---------- */
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:linear-gradient(var(--screen),transparent)}
-nav .mark{font:500 22px/1 var(--serif);letter-spacing:.02em;text-decoration:none}
-nav ul{list-style:none;display:flex;gap:28px;font-size:14px}
-nav ul a{text-decoration:none;color:var(--taupe);transition:color .2s}
-nav ul a:hover{color:var(--ivory)}
-
-/* ---------- hero: khung letterbox 2.39:1 ---------- */
-.hero{min-height:100svh;display:grid;align-content:center;padding:96px 0 56px}
-.frame{position:relative;aspect-ratio:2.39/1;overflow:hidden;background:#000;border-radius:2px}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 7s linear}
-.frame img.on{opacity:.72;transform:scale(1)}
-.frame::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.65))}
-.tc{position:absolute;z-index:2;right:18px;bottom:14px;font:400 13px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--tungsten);letter-spacing:.06em}
-.tc::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d2443a;margin-right:8px;vertical-align:1px;animation:rec 1.2s steps(2) infinite}
-@keyframes rec{50%{opacity:0}}
-.title{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-top:-0.42em;position:relative;z-index:3}
-.title h1{font:400 clamp(56px,11vw,168px)/.86 var(--serif);letter-spacing:-.02em}
-.title p{max-width:30ch;color:var(--taupe);font-size:15px;padding-bottom:12px}
-.title p strong{color:var(--ivory);font-weight:500}
-
-/* ---------- section heads ---------- */
-section{padding:112px 0}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:40px}
-.head h2{font:400 clamp(40px,6vw,76px)/1 var(--serif)}
-.head p{color:var(--taupe);max-width:42ch;font-size:15px}
-
-/* ---------- video ---------- */
-.reel{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 24px}
-.clip{grid-column:span 3;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
-.clip.wide{grid-column:span 6}
-.clip .poster{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--panel);border-radius:2px}
-.clip .poster img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform .6s ease,filter .6s ease}
-.clip:hover .poster img{transform:scale(1.03);filter:saturate(1)}
-.clip .fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font:italic 400 clamp(22px,2.4vw,34px)/1.1 var(--serif);color:var(--taupe);background:radial-gradient(ellipse at 30% 20%,#3a2e25,var(--panel) 70%)}
-.clip .play{position:absolute;left:16px;bottom:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(237,230,218,.5);display:grid;place-items:center;backdrop-filter:blur(6px);background:rgba(20,17,16,.35);transition:background .25s,border-color .25s}
-.clip:hover .play{background:var(--tungsten);border-color:var(--tungsten)}
-.clip:hover .play svg{fill:var(--screen)}
-.clip .play svg{width:14px;fill:var(--ivory);margin-left:3px}
-.clip h3{font:500 21px/1.25 var(--serif);margin-top:14px}
-.clip .meta{font-size:13px;color:var(--taupe)}
-
-/* ---------- design ---------- */
-.project{display:grid;grid-template-columns:minmax(220px,1fr) 3fr;gap:40px;padding:48px 0;border-top:1px solid var(--line)}
-.project:first-of-type{border-top:0;padding-top:0}
-.project aside h3{font:400 34px/1.05 var(--serif)}
-.project aside .client{color:var(--tungsten);font-size:14px;margin:10px 0 14px}
-.project aside p{color:var(--taupe);font-size:15px;max-width:32ch}
-.shots{display:grid;gap:16px;grid-template-columns:repeat(6,1fr);align-items:start}
-.shots button{border:0;padding:0;background:var(--panel);cursor:zoom-in;overflow:hidden;border-radius:2px}
-.shots img{width:100%;height:auto;transition:opacity .3s}
-.shots button:hover img{opacity:.86}
-.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
-
-/* ---------- about ---------- */
-.about{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
-.about blockquote{font:italic 400 clamp(30px,3.6vw,48px)/1.18 var(--serif)}
-.about dl{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;font-size:15px;border-top:1px solid var(--line);padding-top:24px}
-.about dt{color:var(--taupe)}
-.about .lead{color:var(--taupe);margin-bottom:28px;max-width:52ch}
-.mail{display:inline-block;margin-top:40px;font:400 clamp(26px,3vw,40px)/1.2 var(--serif);color:var(--tungsten);text-decoration:none;border-bottom:1px solid rgba(226,184,107,.4);padding-bottom:4px}
-.mail:hover{border-color:var(--tungsten)}
-footer{padding:40px 0 56px;color:var(--taupe);font-size:13px;border-top:1px solid var(--line)}
-
-/* ---------- modal ---------- */
-dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:var(--ivory)}
-dialog::backdrop{background:rgba(8,7,6,.92)}
-.stage{width:100%;height:100%;display:grid;place-items:center;padding:56px 24px}
-.stage iframe{width:min(1200px,100%);aspect-ratio:16/9;border:0;background:#000}
-.stage iframe.v{width:auto;height:min(82vh,900px);aspect-ratio:9/16}
-.stage img{max-width:100%;max-height:86vh;width:auto;height:auto}
-.stage .cap{margin-top:14px;font-size:14px;color:var(--taupe);text-align:center}
-.close{position:fixed;top:18px;right:22px;background:none;border:1px solid var(--line);color:var(--ivory);width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
-.close:hover{border-color:var(--ivory)}
-
-@media (max-width:900px){
-  nav ul{gap:18px}
-  .title{grid-template-columns:1fr}
-  .clip.wide{grid-column:span 12}
-  .project,.about{grid-template-columns:1fr;gap:24px}
-  .head{flex-direction:column}
-}
-@media (min-width:561px) and (max-width:900px){.clip{grid-column:span 6}}
-@media (max-width:560px){
-  .clip{grid-column:span 12}
-  .s2,.s3,.s4{grid-column:span 6}
-  nav ul li:nth-child(3){display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
-  html{scroll-behavior:auto}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav aria-label="Chính">
+<div class="slate" id="slate" aria-hidden="true">
+  <div class="bar top"></div><div class="bar bottom"></div>
+  <div class="count" id="count">3</div>
+</div>
+
+<nav class="nav" aria-label="Chính">
   <a class="mark" href="#top">TCQ</a>
   <ul>
-    <li><a href="#video">Video</a></li>
-    <li><a href="#design">Thiết kế</a></li>
-    <li><a href="#about">Liên hệ</a></li>
+    <li><a href="#phim">Phim</a></li>
+    <li><a href="#du-an">Dự án</a></li>
+    <li><a href="#animation">Animation</a></li>
+    <li><a href="#lien-he">Liên hệ</a></li>
+    <li><a class="be" href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener">Behance</a></li>
   </ul>
 </nav>
 
-<header class="hero wrap" id="top">
-  <div class="frame" aria-hidden="true">
-    <img src="assets/wow-awards.webp" alt="" class="on">
-    <img src="assets/minimal-cover.webp" alt="">
-    <img src="assets/kidfit-kv.webp" alt="">
-    <img src="assets/dantruong-mv.webp" alt="">
-    <span class="tc" id="tc">00:00:00:00</span>
-  </div>
-  <div class="title">
+<header class="hero" id="top">
+  <div class="reels" id="reels"></div>
+  <div class="hero-copy">
+    <p class="role">Designer & Video Editor, TP. Hồ Chí Minh</p>
     <h1>Trương<br>Công Quốc</h1>
-    <p><strong>Designer & Video Editor</strong> tại TP. Hồ Chí Minh. Mình làm key visual cho sự kiện, nhận diện thương hiệu và dựng video quảng cáo cho các nhãn hàng.</p>
+    <div class="hero-actions">
+      <button class="btn" id="playReel">Xem showreel</button>
+      <a class="link" href="#phim">Xem tất cả phim</a>
+    </div>
+  </div>
+  <div class="hud" aria-hidden="true">
+    <span class="rec">REC</span>
+    <span id="tc">00:00:00:00</span>
+    <span id="clipName"></span>
   </div>
 </header>
 
 <main>
-<section id="video" class="wrap">
-  <div class="head">
-    <h2>Video</h2>
-    <p>TVC, quảng cáo bất động sản, video sản phẩm và recap sự kiện. Bấm vào để xem.</p>
-  </div>
-  <div class="reel" id="reel"></div>
-</section>
-
-<section id="design" class="wrap">
-  <div class="head">
-    <h2>Thiết kế</h2>
-    <p>Poster, key visual sự kiện, bộ nhận diện và nội dung social. Bấm vào ảnh để xem lớn.</p>
-  </div>
-
-  <article class="project">
-    <aside>
-      <h3>30 năm Dấu ấn Thanh xuân</h3>
-      <div class="client">Ca sĩ Đan Trường, HT Productions</div>
-      <p>Bộ poster cho live concert kỷ niệm 30 năm ca hát tại SVĐ Hàng Đẫy, cùng key visual MV “Đừng yêu ký ức”.</p>
-    </aside>
-    <div class="shots">
-      <button class="s2" data-cap="Poster concert — phiên bản sân khấu"><img src="assets/dantruong-30nam-1.webp" alt="Poster concert Đan Trường 30 năm, nền sân khấu ánh đèn xanh" loading="lazy" width="1066" height="1600"></button>
-      <button class="s2" data-cap="Poster concert — phiên bản ghế nhung"><img src="assets/dantruong-30nam-2.webp" alt="Poster concert Đan Trường ngồi trên ghế nhung xanh, chữ vàng" loading="lazy" width="1066" height="1600"></button>
-      <button class="s2" data-cap="Key visual MV Đừng yêu ký ức"><img src="assets/dantruong-mv.webp" alt="Key visual MV Đừng yêu ký ức, Đan Trường trong trang phục kiếm hiệp" loading="lazy" width="1000" height="1000"></button>
+  <section id="phim" class="wrap">
+    <div class="head">
+      <h2>Phim đã dựng</h2>
+      <p>TVC, quảng cáo bất động sản, video sản phẩm và recap sự kiện. Rê chuột để xem trước, bấm để xem cả phim.</p>
     </div>
-  </article>
+    <div class="films" id="films"></div>
+  </section>
 
-  <article class="project">
-    <aside>
-      <h3>Year End Party 2025</h3>
-      <div class="client">WOW Entertainment</div>
-      <p>Hệ thống visual cho tiệc tất niên: màn LED chào mừng, nền trao giải, bảng khen và lucky draw.</p>
-    </aside>
-    <div class="shots">
-      <button class="s4" data-cap="Nền LED trao giải 2560×1472"><img src="assets/wow-awards.webp" alt="Nền trao giải đen vàng với bục sân khấu và đèn rọi" loading="lazy" width="1600" height="920"></button>
-      <button class="s2" data-cap="Màn LED chào mừng"><img src="assets/wow-led.webp" alt="Màn LED chào mừng Year End 2025 nền đỏ đen" loading="lazy" width="1131" height="1600"></button>
+  <section id="du-an" class="wrap">
+    <div class="head">
+      <h2>Dự án</h2>
+      <p>Mỗi dự án gồm toàn bộ ấn phẩm và video đã làm. Bấm vào để mở.</p>
     </div>
-  </article>
+    <div class="projects" id="projects"></div>
+  </section>
 
-  <article class="project">
-    <aside>
-      <h3>Xôi Mekô</h3>
-      <div class="client">Nhận diện thương hiệu</div>
-      <p>Logo, nhân vật bà bán xôi miền Tây, bao bì, menu và poster ra mắt món mới — tông vàng gấc và xanh lá chuối.</p>
-    </aside>
-    <div class="shots">
-      <button class="s2" data-cap="Poster món mới"><img src="assets/meko-poster.webp" alt="Poster Xôi gấc đậu phộng với hộp xôi in logo và nhân vật" loading="lazy" width="1206" height="1600"></button>
-      <button class="s2" data-cap="Mockup bài đăng social"><img src="assets/meko-phone.webp" alt="Mockup điện thoại hiển thị bài đăng Xôi Mekô" loading="lazy" width="1600" height="1600"></button>
-      <button class="s2" data-cap="Mockup menu"><img src="assets/meko-menu.webp" alt="Menu Xôi Mekô dán trên tường" loading="lazy" width="1600" height="1600"></button>
+  <section id="animation" class="wrap">
+    <div class="head">
+      <h2>Animation & game</h2>
+      <p>Sách AR tương tác, hoạt hình 2D và thiết kế nhân vật.</p>
     </div>
-  </article>
+    <div class="anim" id="anim"></div>
+  </section>
 
-  <article class="project">
-    <aside>
-      <h3>Minimal Studio</h3>
-      <div class="client">Thương hiệu cá nhân</div>
-      <p>Logo chữ M với chấm nhấn màu đồng, hệ lưới dựng hình, và chuỗi nội dung hướng dẫn phối đồ nam tối giản.</p>
-    </aside>
-    <div class="shots">
-      <button class="s6" data-cap="Logo trên mockup không gian"><img src="assets/minimal-cover.webp" alt="Logo Minimal Studio trên bệ đá với đèn hắt" loading="lazy" width="1600" height="900"></button>
-      <button class="s3" data-cap="Lưới dựng logo"><img src="assets/minimal-grid.webp" alt="Lưới dựng và tỷ lệ logo Minimal Studio" loading="lazy" width="1600" height="873"></button>
-      <button class="s3" data-cap="Bài social: phân tích form áo polo dệt kim"><img src="assets/minimal-fit-1.webp" alt="Phân tích tỷ lệ outfit polo dệt kim và quần kem" loading="lazy" width="896" height="1200"></button>
+  <section id="behance" class="wrap">
+    <div class="head">
+      <h2>Thêm trên Behance</h2>
+      <p>Branding, bao bì, typography và infographic. Mở trên Behance.</p>
     </div>
-  </article>
+    <div class="be-grid" id="beGrid"></div>
+  </section>
 
-  <article class="project">
-    <aside>
-      <h3>Kid Fit 30</h3>
-      <div class="client">Trung tâm kích hoạt thể chất</div>
-      <p>Bộ nhận diện, social post, standee và sổ tay cho trung tâm vận động trẻ em.</p>
-    </aside>
-    <div class="shots">
-      <button class="s6" data-cap="Key visual social"><img src="assets/kidfit-kv.webp" alt="Key visual Kid Fit 30: 5 lợi ích vàng khi trẻ vận động đúng cách" loading="lazy" width="1600" height="1067"></button>
-    </div>
-  </article>
-</section>
-
-<section id="about" class="wrap">
-  <div class="head"><h2>Làm việc cùng mình</h2></div>
-  <div class="about">
+  <section id="lien-he" class="wrap contact">
+    <blockquote>Một hình ảnh tốt khiến người ta dừng lại. Một đoạn dựng tốt khiến người ta xem tới cuối.</blockquote>
     <div>
-      <blockquote>Một hình ảnh tốt khiến người ta dừng lại. Một đoạn dựng tốt khiến người ta xem tới cuối.</blockquote>
+      <p>Mình nhận dựng video quảng cáo, recap sự kiện, motion logo, key visual, poster in ấn và bộ nhận diện thương hiệu.</p>
       <a class="mail" href="mailto:truongcongquoc3d@gmail.com">truongcongquoc3d@gmail.com</a>
+      <a class="btn ghost" href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener">Behance / Qsctrg</a>
     </div>
-    <div>
-      <p class="lead">Mình nhận thiết kế key visual, nhận diện thương hiệu, poster in ấn và dựng video quảng cáo, recap sự kiện cho thương hiệu và agency.</p>
-      <dl>
-        <dt>Thiết kế</dt><dd>Key visual, poster, brand identity, social content</dd>
-        <dt>Video</dt><dd>TVC, video sản phẩm, BĐS, recap sự kiện, motion logo</dd>
-        <dt>Công cụ</dt><dd>Photoshop, Illustrator, Premiere Pro, After Effects</dd>
-        <dt>Khu vực</dt><dd>TP. Hồ Chí Minh — nhận dự án từ xa</dd>
-      </dl>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer class="wrap">© 2026 Trương Công Quốc</footer>
 
-<dialog id="modal" aria-label="Xem tác phẩm">
-  <button class="close" aria-label="Đóng">×</button>
+<dialog id="viewer" aria-label="Xem tác phẩm">
+  <button class="close" data-close aria-label="Đóng">×</button>
   <div class="stage" id="stage"></div>
 </dialog>
 
-<script>
-// Video lưu trên Google Drive: id, tên, khách hàng, dạng (wide = ô lớn, v = video dọc)
-const videos = [
-  {id:"1__SOlKtNHLaYvHrovkx4lwYlT3SHB5Ds", t:"TVC Game", c:"Quảng cáo TVC", wide:true},
-  {id:"1sO1Y5AMoOz7j5t9vvRibjvGYRjwKMvdB", t:"Recap Nuvi Growheight", c:"Nuvi, recap sự kiện", wide:true},
-  {id:"1zGU1W3Ls7WEFICvMZQi5_DiHiYrUkuTu", t:"The PriVe", c:"Lucas, bất động sản"},
-  {id:"1CVRneDZ-W-rf_fHGjVV44SmDm6IdfUbt", t:"Tropicana", c:"Lucas, bất động sản"},
-  {id:"1bf_2A0-Y5jTuHGb28jnKJAGzH6V6q0CA", t:"Biệt thự view sông", c:"Lucas, bất động sản"},
-  {id:"1yS4U0MsY2-qu8EfqsdWXWx5HmGgRnTiL", t:"Pets", c:"Nuvi, video quảng cáo"},
-  {id:"1OGjGCyv8LBrXW_7yj_A5F7g0_ZdJ0tEU", t:"Apple Watch", c:"MR DEE, video sản phẩm"},
-  {id:"18tF5qvDaKKMEjUE_I5dv77dK7IUn2Q_N", t:"MacBook", c:"MR DEE, video sản phẩm"},
-  {id:"1OXvtLKAbglmQplD5jCJw1PnFZazsI9zY", t:"Intro WOW Star", c:"WOW Entertainment, motion"},
-  {id:"1rvNRen7JgWgdMSxrcx1SuUN2yS8T3udI", t:"Intro WOW Star bản dọc", c:"WOW Entertainment, motion", v:true},
-  {id:"1R8OnsPwnw_8DB4-DHbiHc4NvbClfn2Sh", t:"Logo animation 30 năm", c:"Đan Trường, motion logo", wide:true},
-  {id:"1FZMEZAn00_EYo-GRwE0_QNspLogxyhZ8", t:"De Stijl Style", c:"Minimal Studio, motion", wide:true},
-];
+<dialog id="project" class="project-page" aria-label="Chi tiết dự án">
+  <button class="close" data-close aria-label="Đóng">×</button>
+  <article id="projectBody"></article>
+</dialog>
 
-const reel = document.getElementById("reel");
-videos.forEach(v=>{
-  const b = document.createElement("button");
-  b.className = "clip" + (v.wide ? " wide" : "");
-  b.innerHTML = `
-    <div class="poster">
-      <div class="fallback">${v.t}</div>
-      <img src="https://drive.google.com/thumbnail?id=${v.id}&sz=w1280" alt="" loading="lazy" onerror="this.remove()">
-      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
-    </div>
-    <h3>${v.t}</h3><div class="meta">${v.c}</div>`;
-  b.setAttribute("aria-label", "Xem video " + v.t);
-  b.onclick = () => open(`<iframe class="${v.v?'v':''}" src="https://drive.google.com/file/d/${v.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${v.t}"></iframe><div class="cap">${v.t} — ${v.c}</div>`);
-  reel.appendChild(b);
-});
-
-document.querySelectorAll(".shots button").forEach(b=>{
-  b.onclick = () => {
-    const img = b.querySelector("img");
-    open(`<div><img src="${img.src}" alt="${img.alt}"><div class="cap">${b.dataset.cap}</div></div>`);
-  };
-});
-
-const modal = document.getElementById("modal"), stage = document.getElementById("stage");
-function open(html){ stage.innerHTML = html; modal.showModal(); }
-function shut(){ modal.close(); }
-modal.addEventListener("close", ()=> stage.innerHTML = "");
-modal.querySelector(".close").onclick = shut;
-modal.addEventListener("click", e => { if (e.target === modal || e.target === stage) shut(); });
-
-// Hero: đổi khung hình + timecode chạy 25fps
-const frames = document.querySelectorAll(".frame img");
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let i = 0;
-if (!still) setInterval(()=>{ frames[i].classList.remove("on"); i=(i+1)%frames.length; frames[i].classList.add("on"); }, 4200);
-const tc = document.getElementById("tc"), t0 = performance.now();
-const p = n => String(n).padStart(2,"0");
-(function tick(){
-  const f = Math.floor((performance.now()-t0)/40);
-  tc.textContent = `${p(Math.floor(f/90000))}:${p(Math.floor(f/1500)%60)}:${p(Math.floor(f/25)%60)}:${p(f%25)}`;
-  if (!still) requestAnimationFrame(tick);
-})();
-</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
