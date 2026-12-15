@@ -9,7 +9,7 @@ const HERO = [
   { src: A + "hero-skyline.mp4",   poster: A + "hero-skyline.jpg",   name: "Lucas, bất động sản", project: "lucas" },
   { src: A + "hero-mask.mp4",      poster: A + "hero-mask.jpg",      name: "Kẻ mạo danh, motion graphic", project: "thinker" },
   { src: A + "hero-webcam.mp4",    poster: A + "hero-webcam.jpg",    name: "Obsbot, video sản phẩm", project: "mrdee" },
-  { src: A + "hero-penthouse.mp4", poster: A + "hero-penthouse.jpg", name: "Lucas, căn hộ mẫu", project: "lucas" },
+  { src: A + "prev-salacia-canhquan.mp4", poster: A + "poster-salacia-canhquan.jpg", name: "Salacia Villas, bất động sản", project: "salacia" },
 ];
 
 const SHOWREEL = "1__SOlKtNHLaYvHrovkx4lwYlT3SHB5Ds"; // TVC game
@@ -20,12 +20,18 @@ const FILMS_H = [
   { id: "1sO1Y5AMoOz7j5t9vvRibjvGYRjwKMvdB", t: "Recap Nuvi Growheight", c: "Nuvi, recap sự kiện", big: true },
 ];
 const FILMS_V = [
+  { src: A + "prev-salacia-canhquan.mp4", poster: A + "poster-salacia-canhquan.jpg", full: A + "full-salacia-canhquan.mp4", t: "Salacia Villas, cảnh quan", c: "Bất động sản" },
+  { src: A + "prev-salacia-duan.mp4", poster: A + "poster-salacia-duan.jpg", full: A + "full-salacia-duan.mp4", t: "Salacia Villas, dự án", c: "Bất động sản" },
+  { src: A + "prev-salacia-nhamau.mp4", poster: A + "poster-salacia-nhamau.jpg", full: A + "full-salacia-nhamau.mp4", t: "Salacia Villas, nhà mẫu", c: "Bất động sản" },
+  { src: A + "prev-salacia-tienich.mp4", poster: A + "poster-salacia-tienich.jpg", full: A + "full-salacia-tienich.mp4", t: "Salacia Villas, tiện ích", c: "Bất động sản" },
   { src: A + "hero-skyline.mp4", poster: A + "hero-skyline.jpg", full: A + "full-lucas-bds3.mp4", t: "Lucas, giới thiệu dự án", c: "Bất động sản" },
   { src: A + "hero-mask.mp4", poster: A + "hero-mask.jpg", full: A + "full-ke-mao-danh.mp4", t: "Kẻ mạo danh", c: "Motion graphic" },
   { src: A + "hero-webcam.mp4", poster: A + "hero-webcam.jpg", full: A + "full-obsbot.mp4", t: "Webcam Obsbot", c: "Video sản phẩm" },
   { src: A + "minimal-outfit.mp4", poster: A + "minimal-outfit.jpg", full: A + "full-chon-bo-do.mp4", t: "Chọn bộ đồ", c: "Minimal Studio" },
-  { id: "1OGjGCyv8LBrXW_7yj_A5F7g0_ZdJ0tEU", t: "Apple Watch", c: "MR DEE, video sản phẩm" },
-  { id: "18tF5qvDaKKMEjUE_I5dv77dK7IUn2Q_N", t: "MacBook", c: "MR DEE, video sản phẩm" },
+  { src: A + "prev-mrdee-applewatch.mp4", poster: A + "poster-mrdee-applewatch.jpg", full: A + "full-mrdee-applewatch.mp4", t: "Apple Watch", c: "MR DEE, video sản phẩm" },
+  { src: A + "prev-mrdee-macbook.mp4", poster: A + "poster-mrdee-macbook.jpg", full: A + "full-mrdee-macbook.mp4", t: "MacBook", c: "MR DEE, video sản phẩm" },
+  { src: A + "prev-mrdee-man.mp4", poster: A + "poster-mrdee-man.jpg", full: A + "full-mrdee-man.mp4", t: "Thay màn hình", c: "MR DEE, video sản phẩm" },
+  { src: A + "prev-mrdee-kinhlung.mp4", poster: A + "poster-mrdee-kinhlung.jpg", full: A + "full-mrdee-kinhlung.mp4", t: "Thay kính lưng", c: "MR DEE, video sản phẩm" },
   { id: "1zGU1W3Ls7WEFICvMZQi5_DiHiYrUkuTu", t: "The PriVe", c: "Lucas, bất động sản" },
   { id: "1CVRneDZ-W-rf_fHGjVV44SmDm6IdfUbt", t: "Tropicana", c: "Lucas, bất động sản" },
   { id: "1bf_2A0-Y5jTuHGb28jnKJAGzH6V6q0CA", t: "Biệt thự view sông", c: "Lucas, bất động sản" },
@@ -69,6 +75,18 @@ const PROJECTS = [
     ],
   },
   {
+    slug: "salacia", title: "Salacia Villas", client: "Hạ tầng Salacia Villas", year: "2026",
+    tags: "Video bất động sản, bản dọc 9:16",
+    intro: "Bộ 4 video dọc giới thiệu dự án biệt thự Salacia Villas: tổng quan quy hoạch 7,2 ha, cảnh quan, nhà mẫu và tiện ích nội khu.",
+    cover: A + "poster-salacia-canhquan.jpg", coverClip: A + "prev-salacia-canhquan.mp4",
+    items: [
+      { type: "clip", src: A + "full-salacia-duan.mp4", poster: A + "poster-salacia-duan.jpg", cap: "Tổng quan dự án", w: 3 },
+      { type: "clip", src: A + "full-salacia-canhquan.mp4", poster: A + "poster-salacia-canhquan.jpg", cap: "Cảnh quan", w: 3 },
+      { type: "clip", src: A + "full-salacia-nhamau.mp4", poster: A + "poster-salacia-nhamau.jpg", cap: "Nhà mẫu", w: 3 },
+      { type: "clip", src: A + "full-salacia-tienich.mp4", poster: A + "poster-salacia-tienich.jpg", cap: "Tiện ích", w: 3 },
+    ],
+  },
+  {
     slug: "wow-yep", title: "Year End Party 2025", client: "WOW Entertainment", year: "2025",
     tags: "Key visual sự kiện, màn LED",
     intro: "Hệ thống visual cho tiệc tất niên: màn LED chào mừng, nền trao giải, lucky draw và bảng khen.",
@@ -83,13 +101,13 @@ const PROJECTS = [
     slug: "mrdee", title: "MR DEE", client: "Cửa hàng công nghệ", year: "2026",
     tags: "Video sản phẩm, quảng cáo",
     intro: "Video quảng cáo phụ kiện công nghệ dạng ngắn cho mạng xã hội.",
-    cover: A + "hero-webcam.jpg", coverClip: A + "hero-webcam.mp4",
+    cover: A + "poster-mrdee-applewatch.jpg", coverClip: A + "prev-mrdee-applewatch.mp4",
     items: [
       { type: "clip", src: A + "full-obsbot.mp4", poster: A + "hero-webcam.jpg", cap: "Webcam Obsbot", w: 2 },
-      { type: "drive", id: "1OGjGCyv8LBrXW_7yj_A5F7g0_ZdJ0tEU", cap: "Apple Watch", w: 2, v: true },
-      { type: "drive", id: "18tF5qvDaKKMEjUE_I5dv77dK7IUn2Q_N", cap: "MacBook", w: 2, v: true },
-      { type: "drive", id: "11h3VLy_azRPk1q2VHokebQAQq4vLJweF", cap: "Màn hình", w: 2, v: true },
-      { type: "drive", id: "1Y88ddKZF0oO87LgL3fPUwSg3Rq1pyYyp", cap: "Kính lưng", w: 2, v: true },
+      { type: "clip", src: A + "full-mrdee-applewatch.mp4", poster: A + "poster-mrdee-applewatch.jpg", cap: "Thay pin Apple Watch", w: 2 },
+      { type: "clip", src: A + "full-mrdee-macbook.mp4", poster: A + "poster-mrdee-macbook.jpg", cap: "Sửa MacBook", w: 2 },
+      { type: "clip", src: A + "full-mrdee-man.mp4", poster: A + "poster-mrdee-man.jpg", cap: "Thay màn hình", w: 3 },
+      { type: "clip", src: A + "full-mrdee-kinhlung.mp4", poster: A + "poster-mrdee-kinhlung.jpg", cap: "Thay kính lưng", w: 3 },
     ],
   },
   {

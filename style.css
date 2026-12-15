@@ -305,3 +305,4 @@ footer{display:flex;justify-content:space-between}
   .head .tabs{align-self:flex-start}
   .nav ul li:nth-child(-n+4){display:none}
 }
+.tile[data-local] video{max-height:72vh;object-fit:contain;background:#000}
