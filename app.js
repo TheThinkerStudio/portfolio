@@ -69,25 +69,52 @@ $("#playReel").onclick = () => show(drivePlayer(SHOWREEL, "Showreel: TVC Game"))
 const frame = (id, title) => `<div class="frame"><div class="fallback">${esc(title)}</div>
   <img src="${thumb(id)}" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div>`;
 
-/* ---------- phim ---------- */
-const films = $("#films");
-FILMS.forEach(f => {
+/* ---------- phim: rê chuột là phát ---------- */
+// Video có clip riêng: phát clip. Video chỉ có trên Drive: nạp trình phát Drive ngay trong khung.
+function hoverPlay(el, f, vert) {
+  const fr = el.querySelector(".frame");
+  let iframeTimer;
+  el.addEventListener("mouseenter", () => {
+    const v = fr.querySelector("video");
+    if (v) { v.play().catch(() => {}); return; }
+    iframeTimer = setTimeout(() => {
+      if (fr.querySelector("iframe")) return;
+      const i = document.createElement("iframe");
+      i.src = `https://drive.google.com/file/d/${f.id}/preview`;
+      i.allow = "autoplay"; i.className = "live";
+      fr.appendChild(i);
+    }, 350);
+  });
+  el.addEventListener("mouseleave", () => {
+    clearTimeout(iframeTimer);
+    const v = fr.querySelector("video"); if (v) v.pause();
+    const i = fr.querySelector("iframe.live"); if (i) i.remove();
+  });
+}
+function filmCard(f, vert) {
   const b = document.createElement("button");
   b.className = "film" + (f.big ? " big" : "");
-  b.innerHTML = `${frame(f.id, f.t)}<h3>${esc(f.t)}</h3><div class="meta">${esc(f.c)}</div>`;
-  b.onclick = () => show(drivePlayer(f.id, `${f.t}, ${f.c}`));
-  films.appendChild(b);
-});
+  const media = f.src
+    ? `<video src="${f.src}" poster="${f.poster}" muted loop playsinline preload="metadata"></video>`
+    : `<img src="${thumb(f.id)}" alt="" loading="lazy" onerror="this.remove()">`;
+  b.innerHTML = `<div class="frame"><div class="fallback">${esc(f.t)}</div>${media}<span class="play"></span></div>
+    <h3>${esc(f.t)}</h3><div class="meta">${esc(f.c)}</div>`;
+  if (!still) hoverPlay(b, f, vert);
+  b.onclick = () => show(drivePlayer(f.id, `${f.t}, ${f.c}`, vert));
+  return b;
+}
+FILMS_H.forEach(f => $("#filmsH").appendChild(filmCard(f, false)));
+FILMS_V.forEach(f => $("#filmsV").appendChild(filmCard(f, true)));
 
 /* ---------- dự án ---------- */
 const grid = $("#projects");
-PROJECTS.forEach(pr => {
+PROJECTS.filter(p => !p.hidden).forEach(pr => {
   const b = document.createElement("button");
   b.className = "card";
   const media = pr.coverClip
     ? `<video src="${pr.coverClip}" poster="${pr.cover}" muted loop playsinline preload="none"></video>`
     : `<img src="${pr.cover}" alt="" onerror="this.remove()">`;
-  b.innerHTML = `<div class="frame"><div class="fallback">${esc(pr.title)}</div>${media}<span class="open">${pr.items.length} bài</span></div>
+  b.innerHTML = `<div class="frame fit" style="--bg:url('${pr.cover}')"><div class="fallback">${esc(pr.title)}</div>${media}<span class="open">${pr.items.length} bài</span></div>
     <div class="row"><h3>${esc(pr.title)}</h3><span class="year">${pr.year}</span></div><div class="meta">${esc(pr.tags)}</div>`;
   const v = b.querySelector("video");
   if (v && !still) { b.onmouseenter = () => v.play().catch(() => {}); b.onmouseleave = () => v.pause(); }
@@ -139,7 +166,13 @@ viewer.addEventListener("click", e => { if (e.target === viewer || e.target === 
 /* ---------- animation & behance ---------- */
 const anim = $("#anim");
 ANIM.forEach(a => {
-  if (a.kind === "drive") {
+  if (a.kind === "project") {
+    const b = document.createElement("button");
+    b.className = "anim-item tile";
+    b.innerHTML = `${frame(a.id, a.t)}<h3>${esc(a.t)}</h3><div class="meta">${esc(a.c)}</div>`;
+    b.onclick = () => openProject(a.slug);
+    anim.appendChild(b);
+  } else if (a.kind === "drive") {
     const b = document.createElement("button");
     b.className = "anim-item tile";
     b.innerHTML = `${frame(a.id, a.t)}<h3>${esc(a.t)}</h3><div class="meta">${esc(a.c)}</div>`;

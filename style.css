@@ -192,3 +192,20 @@ dialog::backdrop{background:rgba(8,7,6,.94)}
   html{scroll-behavior:auto}
   .slate{display:none}
 }
+
+/* tách ngang/dọc */
+.sub{font:400 15px/1 var(--sans);color:var(--tungsten);margin:8px 0 18px}
+.films + .sub{margin-top:56px}
+.films.vert{grid-template-columns:repeat(4,1fr)}
+.films.vert .frame{aspect-ratio:9/16}
+.frame iframe.live{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;pointer-events:none}
+.film video{transition:transform .8s ease}
+/* ảnh bìa không cắt: ảnh hiện trọn, nền là chính ảnh đó làm mờ */
+.frame.fit{background:#000}
+.frame.fit::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(24px) brightness(.45) saturate(1.1)}
+.frame.fit img,.frame.fit video{object-fit:contain}
+.card:hover .frame.fit img{transform:scale(1.02)}
+@media (max-width:960px){.films.vert{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.films.vert{grid-template-columns:1fr 1fr}}
+.frame.fit .fallback{display:none}
+.frame.fit img,.frame.fit video{z-index:1}

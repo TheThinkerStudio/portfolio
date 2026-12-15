@@ -14,16 +14,24 @@ const HERO = [
 
 const SHOWREEL = "1__SOlKtNHLaYvHrovkx4lwYlT3SHB5Ds"; // TVC game
 
-// Phim nổi bật (không gồm intro WOW Star)
-const FILMS = [
+// Phim, tách ngang / dọc. clip = video xem trước khi rê chuột (nếu có)
+const FILMS_H = [
   { id: "1__SOlKtNHLaYvHrovkx4lwYlT3SHB5Ds", t: "TVC Game", c: "Quảng cáo TVC", big: true },
   { id: "1sO1Y5AMoOz7j5t9vvRibjvGYRjwKMvdB", t: "Recap Nuvi Growheight", c: "Nuvi, recap sự kiện", big: true },
-  { id: "1zGU1W3Ls7WEFICvMZQi5_DiHiYrUkuTu", t: "The PriVe", c: "Lucas, bất động sản" },
   { id: "1CVRneDZ-W-rf_fHGjVV44SmDm6IdfUbt", t: "Tropicana", c: "Lucas, bất động sản" },
   { id: "1bf_2A0-Y5jTuHGb28jnKJAGzH6V6q0CA", t: "Biệt thự view sông", c: "Lucas, bất động sản" },
+  { id: "1v65GBiUjlWaF11bXGFZABDB8oL6zjYh-", t: "Partnership", c: "Lucas, bất động sản" },
   { id: "1yS4U0MsY2-qu8EfqsdWXWx5HmGgRnTiL", t: "Pets", c: "Nuvi, video quảng cáo" },
+];
+const FILMS_V = [
+  { src: A + "hero-skyline.mp4", poster: A + "hero-skyline.jpg", id: "1W3Cf8J2XRQm-3OiUfaZZF_DJWHwIK9_C", t: "Lucas, flycam", c: "Bất động sản" },
+  { src: A + "hero-mask.mp4", poster: A + "hero-mask.jpg", id: "1KseU53HVaQ5SzNsroSgCocbiL6IkhMJ-", t: "Kẻ mạo danh", c: "Motion graphic" },
+  { src: A + "hero-webcam.mp4", poster: A + "hero-webcam.jpg", id: "1M_xwPPmvEadR_njXTNGrqTb3xwjnt1L-", t: "Webcam Obsbot", c: "Video sản phẩm" },
+  { src: A + "hero-penthouse.mp4", poster: A + "hero-penthouse.jpg", id: "15Fb9meoZjwwNoqygGoXVmjKxiaElsCNE", t: "Lucas, căn hộ mẫu", c: "Bất động sản" },
+  { src: A + "minimal-outfit.mp4", poster: A + "minimal-outfit.jpg", id: "1fwVdlnAFudU8570NFBGxLYU3SQmcfgvv", t: "Chọn bộ đồ", c: "Minimal Studio" },
   { id: "1OGjGCyv8LBrXW_7yj_A5F7g0_ZdJ0tEU", t: "Apple Watch", c: "MR DEE, video sản phẩm" },
   { id: "18tF5qvDaKKMEjUE_I5dv77dK7IUn2Q_N", t: "MacBook", c: "MR DEE, video sản phẩm" },
+  { id: "1zGU1W3Ls7WEFICvMZQi5_DiHiYrUkuTu", t: "The PriVe", c: "Lucas, bất động sản" },
 ];
 
 const PROJECTS = [
@@ -31,7 +39,7 @@ const PROJECTS = [
     slug: "dan-truong", title: "Đan Trường 30 năm Dấu ấn Thanh xuân", client: "HT Productions", year: "2025",
     tags: "Poster, vé, key visual, motion logo",
     intro: "Trọn bộ ấn phẩm cho live concert kỷ niệm 30 năm ca hát của Đan Trường: các phiên bản poster bán vé, teaser khách mời, vé Gold, Titan và Silver, key visual MV và logo động.",
-    cover: A + "dt-poster-gold-ring.webp",
+    cover: A + "dt-poster-gold-ring.webp", coverFit: "contain",
     items: [
       { type: "img", src: A + "dt-poster-gold-ring.webp", cap: "Poster bán vé, phiên bản vòng vàng", w: 2 },
       { type: "img", src: A + "dt-poster-blue-suit.webp", cap: "Poster bán vé, phiên bản vest xanh", w: 2 },
@@ -101,8 +109,20 @@ const PROJECTS = [
     slug: "xoi-meko", title: "Xôi Mekô", client: "Nhận diện thương hiệu", year: "2025",
     tags: "Logo, nhân vật, bao bì, menu",
     intro: "Logo, nhân vật bà bán xôi miền Tây, bao bì, menu và poster ra mắt món mới với tông vàng gấc và xanh lá chuối.",
-    cover: A + "meko-poster.webp",
+    cover: A + "meko-logo.webp",
     items: [
+      { type: "img", src: A + "meko-logo.webp", cap: "Logo chính", w: 3 },
+      { type: "img", src: A + "meko-badge.webp", cap: "Logo phiên bản huy hiệu", w: 3 },
+      { type: "img", src: A + "meko-signboard.webp", cap: "Biển hiệu cửa hàng", w: 2 },
+      { type: "img", src: A + "meko-box-logo.webp", cap: "Hộp xôi in logo", w: 2 },
+      { type: "img", src: A + "meko-box-mascot.webp", cap: "Hộp xôi in nhân vật", w: 2 },
+      { type: "img", src: A + "meko-char-xoi.webp", cap: "Nhân vật: bà bán xôi", w: 2 },
+      { type: "img", src: A + "meko-char-ganh.webp", cap: "Nhân vật: gánh xôi", w: 2 },
+      { type: "img", src: A + "meko-char-walk.webp", cap: "Nhân vật: dáng đi", w: 2 },
+      { type: "img", src: A + "meko-sticker.webp", cap: "Sticker nhân vật", w: 2 },
+      { type: "img", src: A + "meko-char-wave.webp", cap: "Nhân vật: vẫy chào", w: 2 },
+      { type: "img", src: A + "meko-pattern.webp", cap: "Pattern thương hiệu", w: 2 },
+      { type: "img", src: A + "meko-uniform.webp", cap: "Áo đồng phục nhân viên", w: 6 },
       { type: "img", src: A + "meko-poster.webp", cap: "Poster món mới", w: 2 },
       { type: "img", src: A + "meko-phone.webp", cap: "Mockup bài đăng social", w: 2 },
       { type: "img", src: A + "meko-menu.webp", cap: "Mockup menu", w: 2 },
@@ -112,12 +132,28 @@ const PROJECTS = [
     slug: "kid-fit", title: "Kid Fit 30", client: "Trung tâm kích hoạt thể chất", year: "2025",
     tags: "Nhận diện, mascot, social, sự kiện",
     intro: "Mascot cá heo, social post, poster sự kiện Kid Fit Olympics và key visual cho trung tâm vận động trẻ em.",
-    cover: A + "kidfit-mascot.webp",
+    cover: A + "kidfit-cover.webp",
     items: [
-      { type: "img", src: A + "kidfit-mascot.webp", cap: "Mascot cá heo", w: 3 },
-      { type: "img", src: A + "kidfit-olympics.webp", cap: "Poster Kid Fit Olympics 2025", w: 3 },
-      { type: "img", src: A + "kidfit-benha.webp", cap: "Social post: Bé nhà bạn thuộc kiểu vận động nào", w: 6 },
+      { type: "img", src: A + "kidfit-cover.webp", cap: "Ảnh bìa: Vững thể chất, vui mùa hè", w: 6 },
+      { type: "img", src: A + "kidfit-brand.webp", cap: "Brand guideline", w: 2 },
+      { type: "img", src: A + "kidfit-mascot.webp", cap: "Mascot cá heo", w: 2 },
+      { type: "img", src: A + "kidfit-mascot-2.webp", cap: "Mascot cá heo, bản ăn mừng", w: 2 },
+      { type: "img", src: A + "kidfit-olympics-0208.webp", cap: "Poster Kid Fit Olympics 2025", w: 2 },
+      { type: "img", src: A + "kidfit-olympics.webp", cap: "Poster Olympics, bản social", w: 2 },
+      { type: "img", src: A + "kidfit-olympics-2.webp", cap: "Social post: hội thao thể chất", w: 2 },
+      { type: "img", src: A + "kidfit-visao.webp", cap: "Social post: vì sao phụ huynh chọn Kid Fit 30", w: 3 },
+      { type: "img", src: A + "kidfit-dangky.webp", cap: "Social post: 1 phút đăng ký", w: 3 },
+      { type: "img", src: A + "kidfit-hocthu.webp", cap: "Social post: 60 phút trải nghiệm miễn phí", w: 6 },
+      { type: "img", src: A + "kidfit-60phut-doc.webp", cap: "Social post: trải nghiệm, bản dọc", w: 2 },
+      { type: "img", src: A + "kidfit-benha-2.webp", cap: "Social post: bé nhà bạn thuộc kiểu vận động nào", w: 4 },
       { type: "img", src: A + "kidfit-kv.webp", cap: "Key visual: 5 lợi ích khi trẻ vận động đúng cách", w: 6 },
+      { type: "img", src: A + "kidfit-sotay-truoc.webp", cap: "Sổ tay, bìa trước", w: 2 },
+      { type: "img", src: A + "kidfit-sotay-trangsau.webp", cap: "Sổ tay, trang trong", w: 2 },
+      { type: "img", src: A + "kidfit-the-thuthach.webp", cap: "Thẻ thử thách", w: 2 },
+      { type: "img", src: A + "kidfit-lotrinh-truoc.webp", cap: "Tờ lộ trình, mặt trước", w: 3 },
+      { type: "img", src: A + "kidfit-lotrinh-sau.webp", cap: "Tờ lộ trình, mặt sau", w: 3 },
+      { type: "img", src: A + "kidfit-bang-giai.webp", cap: "Bảng giải thưởng", w: 4 },
+      { type: "img", src: A + "kidfit-photobooth.webp", cap: "Photobooth", w: 2 },
     ],
   },
   {
@@ -147,11 +183,22 @@ const PROJECTS = [
   },
 ];
 
+PROJECTS.push({
+  slug: "ar-book", title: "AR Book", client: "Sách AR tương tác", year: "2024",
+  tags: "Animation, AR",
+  intro: "Hoạt cảnh AR cho sách tương tác: nhân vật và cảnh vật bật lên từ trang sách khi quét bằng điện thoại.",
+  cover: "https://drive.google.com/thumbnail?id=1OEe1wLuZxLZg4THGqqXCB0zI2-hNcl2G&sz=w1280",
+  hidden: true,
+  items: [
+    { type: "drive", id: "1OEe1wLuZxLZg4THGqqXCB0zI2-hNcl2G", cap: "Trang 1–2", w: 6 },
+    { type: "drive", id: "1FHtWHFI3N6EnMPAkCqs6xvGPsJ_c6pEd", cap: "Trang 9–10", w: 3 },
+    { type: "drive", id: "17q1pRtOgSJWra7ZLv5zQN3DYrfHi3WqU", cap: "Trang 23–24", w: 3 },
+  ],
+});
+
 // Animation & game
 const ANIM = [
-  { kind: "drive", id: "1OEe1wLuZxLZg4THGqqXCB0zI2-hNcl2G", t: "AR Book, trang 1–2", c: "Sách AR tương tác" },
-  { kind: "drive", id: "1FHtWHFI3N6EnMPAkCqs6xvGPsJ_c6pEd", t: "AR Book, trang 9–10", c: "Sách AR tương tác" },
-  { kind: "drive", id: "17q1pRtOgSJWra7ZLv5zQN3DYrfHi3WqU", t: "AR Book, trang 23–24", c: "Sách AR tương tác" },
+  { kind: "project", slug: "ar-book", id: "1OEe1wLuZxLZg4THGqqXCB0zI2-hNcl2G", t: "AR Book", c: "Sách AR tương tác, 3 hoạt cảnh" },
   { kind: "be", href: BE + "168357365/THE-SEED-2D-CHARACTER-ANIMATION", img: "https://mir-s3-cdn-cf.behance.net/projects/max_808/b34d25168357365.Y3JvcCw5NjksNzU4LDIxNSww.gif", t: "The Seed", c: "Hoạt hình nhân vật 2D" },
   { kind: "be", href: BE + "210866247/Character-Design-MEI-the-Streamer", img: BECDN + "54febe210866247.Y3JvcCw1MjcsNDEyLDExMjcsMzE.png", t: "MEI the Streamer", c: "Thiết kế nhân vật" },
   { kind: "be", href: BE + "168358691/Rotten-Tofu-Character-Design", img: BECDN + "b0600a168358691.Y3JvcCwyMDQ4LDE2MDIsMTQyOSww.png", t: "Rotten Tofu", c: "Thiết kế nhân vật" },
