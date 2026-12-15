@@ -23,38 +23,86 @@
     <li><a href="#phim">Phim</a></li>
     <li><a href="#du-an">Dự án</a></li>
     <li><a href="#animation">Animation</a></li>
-    <li><a href="#lien-he">Liên hệ</a></li>
-    <li><a class="be" href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener">Behance</a></li>
+    <li><a href="#ve-minh">Về mình</a></li>
+    <li><button class="pill" data-contact>Liên hệ</button></li>
   </ul>
 </nav>
 
-<header class="hero" id="top">
-  <div class="reels" id="reels"></div>
-  <div class="hero-copy">
+<aside class="contact-panel" id="contactPanel" aria-hidden="true" aria-label="Liên hệ">
+  <button class="close" id="closeContact" aria-label="Đóng">×</button>
+  <h2>Cùng làm một dự án?</h2>
+  <p class="muted">Gửi brief, thời gian và ngân sách dự kiến, mình sẽ phản hồi sớm.</p>
+  <a class="row" href="mailto:truongcongquoc3d@gmail.com"><span>Email</span>truongcongquoc3d@gmail.com</a>
+  <a class="row" href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener"><span>Behance</span>behance.net/Qsctrg</a>
+  <a class="btn" href="mailto:truongcongquoc3d@gmail.com?subject=H%E1%BB%A3p%20t%C3%A1c%20d%E1%BB%B1%20%C3%A1n">Gửi brief qua email</a>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<header class="hero wrap" id="top">
+  <div class="hero-text">
     <p class="role">Designer & Video Editor, TP. Hồ Chí Minh</p>
-    <h1>Trương<br>Công Quốc</h1>
+    <h1>Hình ảnh khiến người ta dừng lại. <em>Đoạn dựng khiến người ta xem tới cuối.</em></h1>
+    <p class="lead">Mình là Trương Công Quốc, dựng video quảng cáo, recap sự kiện, motion logo và thiết kế key visual, bộ nhận diện cho thương hiệu.</p>
     <div class="hero-actions">
       <button class="btn" id="playReel">Xem showreel</button>
-      <a class="link" href="#phim">Xem tất cả phim</a>
+      <button class="btn ghost" data-contact>Làm việc cùng mình</button>
     </div>
+    <dl class="stats" id="stats"></dl>
   </div>
-  <div class="hud" aria-hidden="true">
-    <span class="rec">REC</span>
-    <span id="tc">00:00:00:00</span>
-    <span id="clipName"></span>
+
+  <div class="feature">
+    <div class="reels" id="reels"></div>
+    <div class="feature-cap" aria-hidden="true">
+      <span class="rec">REC</span><span id="tc">00:00:00:00</span><span id="clipName"></span>
+    </div>
   </div>
 </header>
 
 <main>
   <section id="phim" class="wrap">
     <div class="head">
-      <h2>Phim đã dựng</h2>
-      <p>TVC, quảng cáo bất động sản, video sản phẩm và recap sự kiện. Rê chuột vào là video tự chạy, bấm để xem cả phim có tiếng.</p>
+      <h2>Phim gần đây</h2>
+      <div class="tabs" role="tablist" aria-label="Lọc video">
+        <button role="tab" aria-selected="true" data-filter="all">Tất cả</button>
+        <button role="tab" aria-selected="false" data-filter="h">Ngang</button>
+        <button role="tab" aria-selected="false" data-filter="v">Dọc</button>
+      </div>
     </div>
-    <h3 class="sub">Video ngang</h3>
-    <div class="films" id="filmsH"></div>
-    <h3 class="sub">Video dọc</h3>
-    <div class="films vert" id="filmsV"></div>
+    <ol class="film-list" id="filmList"></ol>
+  </section>
+
+  <section id="ve-minh" class="wrap about">
+    <div class="about-media"><video src="assets/hero-mask.mp4" poster="assets/hero-mask.jpg" muted loop playsinline autoplay></video></div>
+    <div>
+      <h2>Mình là Quốc</h2>
+      <p>Mình làm thiết kế đồ hoạ và dựng phim tại TP. Hồ Chí Minh. Công việc trải từ poster concert, màn LED sự kiện, bộ nhận diện thương hiệu đến video quảng cáo bất động sản, video sản phẩm và recap sự kiện.</p>
+      <p>Mình thích những sản phẩm có nhịp rõ ràng: khung đầu đủ đẹp để người xem dừng lại, câu chuyện đủ chặt để họ xem đến khung cuối.</p>
+      <dl class="stats" id="stats2"></dl>
+    </div>
+  </section>
+
+  <section id="dich-vu" class="wrap">
+    <div class="head"><h2>Làm việc cùng mình</h2></div>
+    <div class="services">
+      <article>
+        <span class="kind">Video</span>
+        <h3>Dựng video quảng cáo</h3>
+        <p>TVC, video sản phẩm, bất động sản, recap sự kiện, bản ngang và dọc cho mạng xã hội.</p>
+        <button class="link" data-contact>Nhận báo giá</button>
+      </article>
+      <article>
+        <span class="kind">Sự kiện</span>
+        <h3>Key visual & ấn phẩm sự kiện</h3>
+        <p>Poster bán vé, vé, màn LED, standee, backdrop và bộ social post đồng bộ.</p>
+        <button class="link" data-contact>Nhận báo giá</button>
+      </article>
+      <article>
+        <span class="kind">Thương hiệu</span>
+        <h3>Nhận diện thương hiệu</h3>
+        <p>Logo, nhân vật, bao bì, đồng phục và brand guideline cho thương hiệu mới.</p>
+        <button class="link" data-contact>Nhận báo giá</button>
+      </article>
+    </div>
   </section>
 
   <section id="du-an" class="wrap">
@@ -67,31 +115,26 @@
 
   <section id="animation" class="wrap">
     <div class="head">
-      <h2>Animation & game</h2>
-      <p>Sách AR tương tác, hoạt hình 2D và thiết kế nhân vật.</p>
+      <h2>Animation & Behance</h2>
+      <p>Sách AR, hoạt hình 2D, thiết kế nhân vật và các dự án khác trên Behance.</p>
     </div>
-    <div class="anim" id="anim"></div>
+    <ul class="res-list" id="resList"></ul>
+    <button class="more" id="moreRes">Xem thêm</button>
   </section>
 
-  <section id="behance" class="wrap">
-    <div class="head">
-      <h2>Thêm trên Behance</h2>
-      <p>Branding, bao bì, typography và infographic. Mở trên Behance.</p>
-    </div>
-    <div class="be-grid" id="beGrid"></div>
-  </section>
-
-  <section id="lien-he" class="wrap contact">
-    <blockquote>Một hình ảnh tốt khiến người ta dừng lại. Một đoạn dựng tốt khiến người ta xem tới cuối.</blockquote>
-    <div>
-      <p>Mình nhận dựng video quảng cáo, recap sự kiện, motion logo, key visual, poster in ấn và bộ nhận diện thương hiệu.</p>
-      <a class="mail" href="mailto:truongcongquoc3d@gmail.com">truongcongquoc3d@gmail.com</a>
-      <a class="btn ghost" href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener">Behance / Qsctrg</a>
-    </div>
+  <section class="wrap cta">
+    <h2>Có dự án cần hình ảnh hoặc video?</h2>
+    <button class="btn" data-contact>Liên hệ mình</button>
   </section>
 </main>
 
-<footer class="wrap">© 2026 Trương Công Quốc</footer>
+<footer class="wrap">
+  <span>© 2026 Trương Công Quốc</span>
+  <span class="socials">
+    <a href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener">Behance</a>
+    <a href="mailto:truongcongquoc3d@gmail.com">Email</a>
+  </span>
+</footer>
 
 <dialog id="viewer" aria-label="Xem tác phẩm">
   <button class="close" data-close aria-label="Đóng">×</button>

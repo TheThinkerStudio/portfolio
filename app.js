@@ -57,7 +57,7 @@ const tc = $("#tc"), t0 = performance.now(), p = n => String(n).padStart(2, "0")
 // chỉ phát video hero khi đang thấy
 new IntersectionObserver(([e]) => {
   reels.querySelectorAll("video").forEach(v => (e.isIntersecting && !still ? v.play().catch(() => {}) : v.pause()));
-}).observe($(".hero"));
+}).observe($(".feature"));
 
 /* ---------- trình xem ---------- */
 const viewer = $("#viewer"), stage = $("#stage");
@@ -70,15 +70,14 @@ $("#playReel").onclick = () => show(drivePlayer(SHOWREEL, "Showreel: TVC Game"))
 const frame = (id, title) => `<div class="frame"><div class="fallback">${esc(title)}</div>
   <img src="${thumb(id)}" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div>`;
 
-/* ---------- phim: rê chuột là phát ---------- */
-// Video có clip riêng: phát clip. Video chỉ có trên Drive: nạp trình phát Drive ngay trong khung.
-function hoverPlay(el, f, vert) {
-  const fr = el.querySelector(".frame");
-  let iframeTimer;
+/* ---------- danh sách phim: rê chuột là phát ---------- */
+function hoverPlay(el, f) {
+  const fr = el.querySelector(".thumb");
+  let timer;
   el.addEventListener("mouseenter", () => {
     const v = fr.querySelector("video");
     if (v) { v.play().catch(() => {}); return; }
-    iframeTimer = setTimeout(() => {
+    timer = setTimeout(() => {
       if (fr.querySelector("iframe")) return;
       const i = document.createElement("iframe");
       i.src = `https://drive.google.com/file/d/${f.id}/preview`;
@@ -87,25 +86,51 @@ function hoverPlay(el, f, vert) {
     }, 350);
   });
   el.addEventListener("mouseleave", () => {
-    clearTimeout(iframeTimer);
+    clearTimeout(timer);
     const v = fr.querySelector("video"); if (v) v.pause();
     const i = fr.querySelector("iframe.live"); if (i) i.remove();
   });
 }
-function filmCard(f, vert) {
-  const b = document.createElement("button");
-  b.className = "film" + (f.big ? " big" : "");
+const ALL_FILMS = [...FILMS_H.map(f => ({ ...f, o: "h" })), ...FILMS_V.map(f => ({ ...f, o: "v" }))];
+const list = $("#filmList");
+ALL_FILMS.forEach((f, i) => {
+  const li = document.createElement("li");
+  li.dataset.o = f.o;
+  const cover = f.src ? f.poster : thumb(f.id);
   const media = f.src
     ? `<video src="${f.src}" poster="${f.poster}" muted loop playsinline preload="metadata"></video>`
     : `<img src="${thumb(f.id)}" alt="" loading="lazy" onerror="this.remove()">`;
-  b.innerHTML = `<div class="frame"><div class="fallback">${esc(f.t)}</div>${media}<span class="play"></span></div>
-    <h3>${esc(f.t)}</h3><div class="meta">${esc(f.c)}</div>`;
-  if (!still) hoverPlay(b, f, vert);
-  b.onclick = () => f.full ? show(localPlayer(f.full, f.poster, `${f.t}, ${f.c}`, vert)) : show(drivePlayer(f.id, `${f.t}, ${f.c}`, vert));
-  return b;
-}
-FILMS_H.forEach(f => $("#filmsH").appendChild(filmCard(f, false)));
-FILMS_V.forEach(f => $("#filmsV").appendChild(filmCard(f, true)));
+  li.innerHTML = `<button class="film-row">
+      <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+      <span class="thumb ${f.o}" style="--bg:url('${cover}')">${media}<span class="play"></span></span>
+      <span class="info"><span class="t">${esc(f.t)}</span><span class="meta">${esc(f.c)}</span></span>
+      <span class="tag">${f.o === "v" ? "Dọc 9:16" : "Ngang 16:9"}</span>
+      <span class="go">Xem phim</span>
+    </button>`;
+  const btn = li.firstElementChild;
+  if (!still) hoverPlay(btn, f);
+  btn.onclick = () => f.full ? show(localPlayer(f.full, f.poster, `${f.t}, ${f.c}`, f.o === "v")) : show(drivePlayer(f.id, `${f.t}, ${f.c}`, f.o === "v"));
+  list.appendChild(li);
+});
+document.querySelectorAll(".tabs button").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === t));
+  const k = t.dataset.filter;
+  list.querySelectorAll("li").forEach(li => (li.hidden = k !== "all" && li.dataset.o !== k));
+});
+
+/* ---------- con số: đếm từ chính nội dung trang ---------- */
+const nItems = PROJECTS.reduce((s, p) => s + p.items.length, 0);
+const statsHTML = [[ALL_FILMS.length, "phim đã dựng"], [PROJECTS.length, "dự án"], [nItems, "ấn phẩm & video"]]
+  .map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("");
+$("#stats").innerHTML = statsHTML; $("#stats2").innerHTML = statsHTML;
+
+/* ---------- bảng liên hệ ---------- */
+const panel = $("#contactPanel"), scrim = $("#scrim");
+const setPanel = open => { panel.classList.toggle("open", open); scrim.classList.toggle("open", open); panel.setAttribute("aria-hidden", !open); if (open) $("#closeContact").focus(); };
+document.querySelectorAll("[data-contact]").forEach(b => (b.onclick = () => setPanel(true)));
+$("#closeContact").onclick = () => setPanel(false);
+scrim.onclick = () => setPanel(false);
+addEventListener("keydown", e => { if (e.key === "Escape") setPanel(false); });
 
 /* ---------- dự án ---------- */
 const grid = $("#projects");
@@ -165,36 +190,24 @@ page.addEventListener("close", () => { body.innerHTML = ""; history.replaceState
 document.querySelectorAll("[data-close]").forEach(b => (b.onclick = () => b.closest("dialog").close()));
 viewer.addEventListener("click", e => { if (e.target === viewer || e.target === stage) viewer.close(); });
 
-/* ---------- animation & behance ---------- */
-const anim = $("#anim");
-ANIM.forEach(a => {
-  if (a.kind === "project") {
-    const b = document.createElement("button");
-    b.className = "anim-item tile";
-    b.innerHTML = `${frame(a.id, a.t)}<h3>${esc(a.t)}</h3><div class="meta">${esc(a.c)}</div>`;
-    b.onclick = () => openProject(a.slug);
-    anim.appendChild(b);
-  } else if (a.kind === "drive") {
-    const b = document.createElement("button");
-    b.className = "anim-item tile";
-    b.innerHTML = `${frame(a.id, a.t)}<h3>${esc(a.t)}</h3><div class="meta">${esc(a.c)}</div>`;
-    b.onclick = () => show(drivePlayer(a.id, `${a.t}, ${a.c}`));
-    anim.appendChild(b);
-  } else {
-    const l = document.createElement("a");
-    l.className = "anim-item"; l.href = a.href; l.target = "_blank"; l.rel = "noopener";
-    l.innerHTML = `<div class="frame"><div class="fallback">${esc(a.t)}</div><img src="${a.img}" alt="" loading="lazy" onerror="this.remove()"></div>
-      <h3>${esc(a.t)}<span class="ext">Behance</span></h3><div class="meta">${esc(a.c)}</div>`;
-    anim.appendChild(l);
-  }
+/* ---------- animation & behance: danh sách, có nút xem thêm ---------- */
+const resList = $("#resList");
+const RES = [...ANIM, ...BEHANCE.map(x => ({ ...x, kind: "be" }))];
+RES.forEach((a, i) => {
+  const li = document.createElement("li");
+  if (i >= 5) li.className = "extra";
+  const img = a.img || thumb(a.id);
+  const ext = a.kind === "be";
+  li.innerHTML = `<${ext ? `a href="${a.href}" target="_blank" rel="noopener"` : "button"} class="res-row">
+      <span class="thumb h" style="--bg:url('${img}')"><img src="${img}" alt="" loading="lazy" onerror="this.remove()"></span>
+      <span class="info"><span class="t">${esc(a.t)}</span><span class="meta">${esc(a.c)}</span></span>
+      <span class="go">${ext ? "Mở trên Behance" : a.kind === "project" ? "Xem dự án" : "Xem phim"}</span>
+    </${ext ? "a" : "button"}>`;
+  if (!ext) li.firstElementChild.onclick = () => a.kind === "project" ? openProject(a.slug) : show(drivePlayer(a.id, `${a.t}, ${a.c}`));
+  resList.appendChild(li);
 });
-const be = $("#beGrid");
-BEHANCE.forEach(a => {
-  const l = document.createElement("a");
-  l.href = a.href; l.target = "_blank"; l.rel = "noopener";
-  l.innerHTML = `<div class="frame"><div class="fallback">${esc(a.t)}</div><img src="${a.img}" alt="" loading="lazy" onerror="this.remove()"></div><h3>${esc(a.t)}</h3><div class="meta">${esc(a.c)}</div>`;
-  be.appendChild(l);
-});
+$("#moreRes").onclick = e => { resList.classList.toggle("all"); e.target.textContent = resList.classList.contains("all") ? "Thu gọn" : `Xem thêm ${RES.length - 5} dự án`; };
+$("#moreRes").textContent = `Xem thêm ${RES.length - 5} dự án`;
 
 // mở thẳng dự án từ link chia sẻ: .../#/dan-truong
 if (location.hash.startsWith("#/")) openProject(location.hash.slice(2));
