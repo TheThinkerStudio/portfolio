@@ -92,30 +92,44 @@ function hoverPlay(el, f) {
   });
 }
 const ALL_FILMS = [...FILMS_H.map(f => ({ ...f, o: "h" })), ...FILMS_V.map(f => ({ ...f, o: "v" }))];
+const openFilm = f => f.full ? show(localPlayer(f.full, f.poster, `${f.t}, ${f.c}`, f.o === "v")) : show(drivePlayer(f.id, `${f.t}, ${f.c}`, f.o === "v"));
+const mediaOf = f => f.src
+  ? `<video src="${f.src}" poster="${f.poster}" muted loop playsinline preload="metadata"></video>`
+  : `<img src="${thumb(f.id)}" alt="" loading="lazy" onerror="this.remove()">`;
+// video ngang: danh sách đánh số
 const list = $("#filmList");
-ALL_FILMS.forEach((f, i) => {
+FILMS_H.forEach((f0, i) => {
+  const f = { ...f0, o: "h" };
   const li = document.createElement("li");
-  li.dataset.o = f.o;
   const cover = f.src ? f.poster : thumb(f.id);
-  const media = f.src
-    ? `<video src="${f.src}" poster="${f.poster}" muted loop playsinline preload="metadata"></video>`
-    : `<img src="${thumb(f.id)}" alt="" loading="lazy" onerror="this.remove()">`;
   li.innerHTML = `<button class="film-row">
       <span class="idx">${String(i + 1).padStart(2, "0")}</span>
-      <span class="thumb ${f.o}" style="--bg:url('${cover}')">${media}<span class="play"></span></span>
+      <span class="thumb h" style="--bg:url('${cover}')">${mediaOf(f)}<span class="play"></span></span>
       <span class="info"><span class="t">${esc(f.t)}</span><span class="meta">${esc(f.c)}</span></span>
-      <span class="tag">${f.o === "v" ? "Dọc 9:16" : "Ngang 16:9"}</span>
+      <span class="tag">Ngang 16:9</span>
       <span class="go">Xem phim</span>
     </button>`;
   const btn = li.firstElementChild;
   if (!still) hoverPlay(btn, f);
-  btn.onclick = () => f.full ? show(localPlayer(f.full, f.poster, `${f.t}, ${f.c}`, f.o === "v")) : show(drivePlayer(f.id, `${f.t}, ${f.c}`, f.o === "v"));
+  btn.onclick = () => openFilm(f);
   list.appendChild(li);
+});
+// video dọc: lưới 3 cột
+const vGrid = $("#vGrid");
+FILMS_V.forEach(f0 => {
+  const f = { ...f0, o: "v" };
+  const b = document.createElement("button");
+  b.className = "vcard";
+  b.innerHTML = `<span class="thumb v">${mediaOf(f)}<span class="play"></span></span>
+    <span class="t">${esc(f.t)}</span><span class="meta">${esc(f.c)}</span>`;
+  if (!still) hoverPlay(b, f);
+  b.onclick = () => openFilm(f);
+  vGrid.appendChild(b);
 });
 document.querySelectorAll(".tabs button").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === t));
   const k = t.dataset.filter;
-  list.querySelectorAll("li").forEach(li => (li.hidden = k !== "all" && li.dataset.o !== k));
+  list.hidden = k === "v"; vGrid.hidden = k === "h";
 });
 
 /* ---------- con số: đếm từ chính nội dung trang ---------- */
