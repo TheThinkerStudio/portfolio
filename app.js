@@ -63,6 +63,7 @@ new IntersectionObserver(([e]) => {
 const viewer = $("#viewer"), stage = $("#stage");
 function show(html) { stage.innerHTML = html; viewer.showModal(); }
 const drivePlayer = (id, cap, v) => `<div><iframe class="${v ? "v" : ""}" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(cap)}"></iframe><div class="cap">${esc(cap)}</div></div>`;
+const localPlayer = (src, poster, cap, v) => `<div><video class="${v ? "v" : ""}" src="${src}" poster="${poster || ""}" controls autoplay playsinline></video><div class="cap">${esc(cap)}</div></div>`;
 viewer.addEventListener("close", () => (stage.innerHTML = ""));
 $("#playReel").onclick = () => show(drivePlayer(SHOWREEL, "Showreel: TVC Game"));
 
@@ -100,7 +101,7 @@ function filmCard(f, vert) {
   b.innerHTML = `<div class="frame"><div class="fallback">${esc(f.t)}</div>${media}<span class="play"></span></div>
     <h3>${esc(f.t)}</h3><div class="meta">${esc(f.c)}</div>`;
   if (!still) hoverPlay(b, f, vert);
-  b.onclick = () => show(drivePlayer(f.id, `${f.t}, ${f.c}`, vert));
+  b.onclick = () => f.full ? show(localPlayer(f.full, f.poster, `${f.t}, ${f.c}`, vert)) : show(drivePlayer(f.id, `${f.t}, ${f.c}`, vert));
   return b;
 }
 FILMS_H.forEach(f => $("#filmsH").appendChild(filmCard(f, false)));
@@ -128,7 +129,7 @@ function tile(it) {
   if (it.type === "img")
     return `<figure class="tile${w}" data-img="${it.src}" data-cap="${esc(it.cap)}" tabindex="0" role="button"><img src="${it.src}" alt="${esc(it.cap)}" loading="lazy"><figcaption>${esc(it.cap)}</figcaption></figure>`;
   if (it.type === "clip")
-    return `<figure class="tile${w}"><video src="${it.src}" poster="${it.poster}" muted loop playsinline autoplay controls></video><figcaption>${esc(it.cap)}</figcaption></figure>`;
+    return `<figure class="tile${w}" data-local="${it.src}" data-poster="${it.poster}" data-cap="${esc(it.cap)}" tabindex="0" role="button"><video src="${it.src}" poster="${it.poster}" muted loop playsinline autoplay preload="metadata"></video><span class="play"></span><figcaption>${esc(it.cap)}</figcaption></figure>`;
   return `<figure class="tile${w}${it.v ? " vert" : ""}" data-drive="${it.id}" data-v="${it.v ? 1 : ""}" data-cap="${esc(it.cap)}" tabindex="0" role="button">${frame(it.id, it.cap)}<figcaption>${esc(it.cap)}</figcaption></figure>`;
 }
 function openProject(slug) {
@@ -155,6 +156,7 @@ body.addEventListener("click", e => {
   const t = e.target.closest(".tile");
   if (!t) return;
   if (t.dataset.img) show(`<div><img src="${t.dataset.img}" alt="${t.dataset.cap}"><div class="cap">${t.dataset.cap}</div></div>`);
+  else if (t.dataset.local) show(localPlayer(t.dataset.local, t.dataset.poster, t.dataset.cap, true));
   else if (t.dataset.drive) show(drivePlayer(t.dataset.drive, t.dataset.cap, t.dataset.v));
 });
 body.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".tile")) e.target.click(); });

@@ -209,3 +209,5 @@ dialog::backdrop{background:rgba(8,7,6,.94)}
 @media (max-width:640px){.films.vert{grid-template-columns:1fr 1fr}}
 .frame.fit .fallback{display:none}
 .frame.fit img,.frame.fit video{z-index:1}
+.tile .play{bottom:44px}
+.tile[data-local]{cursor:pointer}

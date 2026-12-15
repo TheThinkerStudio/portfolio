@@ -20,11 +20,10 @@ const FILMS_H = [
   { id: "1sO1Y5AMoOz7j5t9vvRibjvGYRjwKMvdB", t: "Recap Nuvi Growheight", c: "Nuvi, recap sự kiện", big: true },
 ];
 const FILMS_V = [
-  { src: A + "hero-skyline.mp4", poster: A + "hero-skyline.jpg", id: "1W3Cf8J2XRQm-3OiUfaZZF_DJWHwIK9_C", t: "Lucas, flycam", c: "Bất động sản" },
-  { src: A + "hero-mask.mp4", poster: A + "hero-mask.jpg", id: "1KseU53HVaQ5SzNsroSgCocbiL6IkhMJ-", t: "Kẻ mạo danh", c: "Motion graphic" },
-  { src: A + "hero-webcam.mp4", poster: A + "hero-webcam.jpg", id: "1M_xwPPmvEadR_njXTNGrqTb3xwjnt1L-", t: "Webcam Obsbot", c: "Video sản phẩm" },
-  { src: A + "hero-penthouse.mp4", poster: A + "hero-penthouse.jpg", id: "15Fb9meoZjwwNoqygGoXVmjKxiaElsCNE", t: "Lucas, căn hộ mẫu", c: "Bất động sản" },
-  { src: A + "minimal-outfit.mp4", poster: A + "minimal-outfit.jpg", id: "1fwVdlnAFudU8570NFBGxLYU3SQmcfgvv", t: "Chọn bộ đồ", c: "Minimal Studio" },
+  { src: A + "hero-skyline.mp4", poster: A + "hero-skyline.jpg", full: A + "full-lucas-bds3.mp4", t: "Lucas, giới thiệu dự án", c: "Bất động sản" },
+  { src: A + "hero-mask.mp4", poster: A + "hero-mask.jpg", full: A + "full-ke-mao-danh.mp4", t: "Kẻ mạo danh", c: "Motion graphic" },
+  { src: A + "hero-webcam.mp4", poster: A + "hero-webcam.jpg", full: A + "full-obsbot.mp4", t: "Webcam Obsbot", c: "Video sản phẩm" },
+  { src: A + "minimal-outfit.mp4", poster: A + "minimal-outfit.jpg", full: A + "full-chon-bo-do.mp4", t: "Chọn bộ đồ", c: "Minimal Studio" },
   { id: "1OGjGCyv8LBrXW_7yj_A5F7g0_ZdJ0tEU", t: "Apple Watch", c: "MR DEE, video sản phẩm" },
   { id: "18tF5qvDaKKMEjUE_I5dv77dK7IUn2Q_N", t: "MacBook", c: "MR DEE, video sản phẩm" },
   { id: "1zGU1W3Ls7WEFICvMZQi5_DiHiYrUkuTu", t: "The PriVe", c: "Lucas, bất động sản" },
@@ -61,8 +60,7 @@ const PROJECTS = [
     intro: "Chuỗi video giới thiệu dự án và căn hộ: flycam toàn cảnh, căn hộ mẫu, chính sách bán hàng.",
     cover: A + "hero-skyline.jpg", coverClip: A + "hero-skyline.mp4",
     items: [
-      { type: "clip", src: A + "hero-skyline.mp4", poster: A + "hero-skyline.jpg", cap: "Trích đoạn flycam", w: 2 },
-      { type: "clip", src: A + "hero-penthouse.mp4", poster: A + "hero-penthouse.jpg", cap: "Trích đoạn căn hộ mẫu", w: 2 },
+      { type: "clip", src: A + "full-lucas-bds3.mp4", poster: A + "hero-skyline.jpg", cap: "Giới thiệu dự án", w: 2 },
       { type: "drive", id: "1zGU1W3Ls7WEFICvMZQi5_DiHiYrUkuTu", cap: "The PriVe", w: 2, v: true },
       { type: "drive", id: "1CVRneDZ-W-rf_fHGjVV44SmDm6IdfUbt", cap: "Tropicana", w: 2, v: true },
       { type: "drive", id: "1bf_2A0-Y5jTuHGb28jnKJAGzH6V6q0CA", cap: "Biệt thự view sông", w: 2, v: true },
@@ -87,7 +85,7 @@ const PROJECTS = [
     intro: "Video quảng cáo phụ kiện công nghệ dạng ngắn cho mạng xã hội.",
     cover: A + "hero-webcam.jpg", coverClip: A + "hero-webcam.mp4",
     items: [
-      { type: "clip", src: A + "hero-webcam.mp4", poster: A + "hero-webcam.jpg", cap: "Trích đoạn webcam Obsbot", w: 2 },
+      { type: "clip", src: A + "full-obsbot.mp4", poster: A + "hero-webcam.jpg", cap: "Webcam Obsbot", w: 2 },
       { type: "drive", id: "1OGjGCyv8LBrXW_7yj_A5F7g0_ZdJ0tEU", cap: "Apple Watch", w: 2, v: true },
       { type: "drive", id: "18tF5qvDaKKMEjUE_I5dv77dK7IUn2Q_N", cap: "MacBook", w: 2, v: true },
       { type: "drive", id: "11h3VLy_azRPk1q2VHokebQAQq4vLJweF", cap: "Màn hình", w: 2, v: true },
@@ -164,7 +162,7 @@ const PROJECTS = [
     items: [
       { type: "img", src: A + "minimal-cover.webp", cap: "Logo trên mockup không gian", w: 6 },
       { type: "img", src: A + "minimal-grid.webp", cap: "Lưới dựng logo", w: 3 },
-      { type: "clip", src: A + "minimal-outfit.mp4", poster: A + "minimal-outfit.jpg", cap: "Video chọn bộ đồ", w: 3 },
+      { type: "clip", src: A + "full-chon-bo-do.mp4", poster: A + "minimal-outfit.jpg", cap: "Video chọn bộ đồ", w: 3 },
       { type: "img", src: A + "minimal-fit-1.webp", cap: "Phân tích form áo polo dệt kim", w: 3 },
       { type: "img", src: A + "minimal-fit-2.webp", cap: "Bài social phối đồ", w: 3 },
       { type: "drive", id: "1FZMEZAn00_EYo-GRwE0_QNspLogxyhZ8", cap: "De Stijl Style", w: 3 },
@@ -177,8 +175,7 @@ const PROJECTS = [
     intro: "Video motion graphic kể chuyện với mặt nạ vàng và nhân vật vẽ tay trên nền tối.",
     cover: A + "hero-mask.jpg", coverClip: A + "hero-mask.mp4",
     items: [
-      { type: "clip", src: A + "hero-mask.mp4", poster: A + "hero-mask.jpg", cap: "Trích đoạn", w: 2 },
-      { type: "drive", id: "1KseU53HVaQ5SzNsroSgCocbiL6IkhMJ-", cap: "Kẻ mạo danh, bản đầy đủ", w: 2, v: true },
+      { type: "clip", src: A + "full-ke-mao-danh.mp4", poster: A + "hero-mask.jpg", cap: "Kẻ mạo danh, bản đầy đủ", w: 2 },
     ],
   },
 ];
