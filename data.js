@@ -18,10 +18,6 @@ const SHOWREEL = "1__SOlKtNHLaYvHrovkx4lwYlT3SHB5Ds"; // TVC game
 const FILMS_H = [
   { id: "1__SOlKtNHLaYvHrovkx4lwYlT3SHB5Ds", t: "TVC Game", c: "Quảng cáo TVC", big: true },
   { id: "1sO1Y5AMoOz7j5t9vvRibjvGYRjwKMvdB", t: "Recap Nuvi Growheight", c: "Nuvi, recap sự kiện", big: true },
-  { id: "1CVRneDZ-W-rf_fHGjVV44SmDm6IdfUbt", t: "Tropicana", c: "Lucas, bất động sản" },
-  { id: "1bf_2A0-Y5jTuHGb28jnKJAGzH6V6q0CA", t: "Biệt thự view sông", c: "Lucas, bất động sản" },
-  { id: "1v65GBiUjlWaF11bXGFZABDB8oL6zjYh-", t: "Partnership", c: "Lucas, bất động sản" },
-  { id: "1yS4U0MsY2-qu8EfqsdWXWx5HmGgRnTiL", t: "Pets", c: "Nuvi, video quảng cáo" },
 ];
 const FILMS_V = [
   { src: A + "hero-skyline.mp4", poster: A + "hero-skyline.jpg", id: "1W3Cf8J2XRQm-3OiUfaZZF_DJWHwIK9_C", t: "Lucas, flycam", c: "Bất động sản" },
@@ -32,6 +28,10 @@ const FILMS_V = [
   { id: "1OGjGCyv8LBrXW_7yj_A5F7g0_ZdJ0tEU", t: "Apple Watch", c: "MR DEE, video sản phẩm" },
   { id: "18tF5qvDaKKMEjUE_I5dv77dK7IUn2Q_N", t: "MacBook", c: "MR DEE, video sản phẩm" },
   { id: "1zGU1W3Ls7WEFICvMZQi5_DiHiYrUkuTu", t: "The PriVe", c: "Lucas, bất động sản" },
+  { id: "1CVRneDZ-W-rf_fHGjVV44SmDm6IdfUbt", t: "Tropicana", c: "Lucas, bất động sản" },
+  { id: "1bf_2A0-Y5jTuHGb28jnKJAGzH6V6q0CA", t: "Biệt thự view sông", c: "Lucas, bất động sản" },
+  { id: "1v65GBiUjlWaF11bXGFZABDB8oL6zjYh-", t: "Partnership", c: "Lucas, bất động sản" },
+  { id: "1yS4U0MsY2-qu8EfqsdWXWx5HmGgRnTiL", t: "Pets", c: "Nuvi, video quảng cáo" },
 ];
 
 const PROJECTS = [
@@ -64,10 +64,10 @@ const PROJECTS = [
       { type: "clip", src: A + "hero-skyline.mp4", poster: A + "hero-skyline.jpg", cap: "Trích đoạn flycam", w: 2 },
       { type: "clip", src: A + "hero-penthouse.mp4", poster: A + "hero-penthouse.jpg", cap: "Trích đoạn căn hộ mẫu", w: 2 },
       { type: "drive", id: "1zGU1W3Ls7WEFICvMZQi5_DiHiYrUkuTu", cap: "The PriVe", w: 2, v: true },
-      { type: "drive", id: "1CVRneDZ-W-rf_fHGjVV44SmDm6IdfUbt", cap: "Tropicana", w: 3 },
-      { type: "drive", id: "1bf_2A0-Y5jTuHGb28jnKJAGzH6V6q0CA", cap: "Biệt thự view sông", w: 3 },
-      { type: "drive", id: "1v65GBiUjlWaF11bXGFZABDB8oL6zjYh-", cap: "Partnership", w: 3 },
-      { type: "drive", id: "1fwDPOEvWggiDHo0wx7ptEzrWCumw25eF", cap: "Gladia", w: 3 },
+      { type: "drive", id: "1CVRneDZ-W-rf_fHGjVV44SmDm6IdfUbt", cap: "Tropicana", w: 2, v: true },
+      { type: "drive", id: "1bf_2A0-Y5jTuHGb28jnKJAGzH6V6q0CA", cap: "Biệt thự view sông", w: 2, v: true },
+      { type: "drive", id: "1v65GBiUjlWaF11bXGFZABDB8oL6zjYh-", cap: "Partnership", w: 2, v: true },
+      { type: "drive", id: "1fwDPOEvWggiDHo0wx7ptEzrWCumw25eF", cap: "Gladia", w: 2, v: true },
     ],
   },
   {
@@ -102,7 +102,7 @@ const PROJECTS = [
     items: [
       { type: "drive", id: "1sO1Y5AMoOz7j5t9vvRibjvGYRjwKMvdB", cap: "Recap Nuvi Growheight", w: 6 },
       { type: "drive", id: "13t8Uo5d5r7D0mHxv5j5ZgSeS2_AGPTc1", cap: "Recap đập tay", w: 3 },
-      { type: "drive", id: "1yS4U0MsY2-qu8EfqsdWXWx5HmGgRnTiL", cap: "Pets", w: 3 },
+      { type: "drive", id: "1yS4U0MsY2-qu8EfqsdWXWx5HmGgRnTiL", cap: "Pets", w: 2, v: true },
     ],
   },
   {
