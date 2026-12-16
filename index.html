@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trương Công Quốc, designer và video editor</title>
 <meta name="description" content="Bộ sưu tập phim và thiết kế của Trương Công Quốc: video quảng cáo, bất động sản, sản phẩm, poster concert và nhận diện thương hiệu tại TP. Hồ Chí Minh.">
-<rect width='32' height='32' rx='7' fill='%23141110'/><circle cx='16' cy='16' r='5' fill='%23e2b86b'/></svg>">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="scrollcraft.css?v=7">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="scrollcraft.css?v=8">
+<link rel="stylesheet" href="site.css?v=8">
 </head>
 <body>
 
@@ -25,41 +24,37 @@
 
 <main id="top">
 
-  <!-- 1 · Mở: lớp nền, tên, video, poster trượt với tốc độ khác nhau -->
-  <section class="hero" data-sc-act="pin" data-sc-span="1.7" data-sc-drift="#0e0c0b" data-tl="Mở đầu">
-    <div data-sc-stage>
-      <div class="hero-bed" data-sc-parallax="-0.5" aria-hidden="true">
-        <video src="assets/prev-salacia-canhquan.mp4" poster="assets/poster-salacia-canhquan.jpg" muted loop playsinline autoplay></video>
-      </div>
-      <h1 class="hero-name"><span>Trương</span><span>Công Quốc</span></h1>
-      <figure class="hero-subject" data-sc-parallax="-1.3">
-        <video src="assets/prev-salacia-canhquan.mp4" poster="assets/poster-salacia-canhquan.jpg" muted loop playsinline autoplay></video>
-      </figure>
-      <figure class="hero-front" data-sc-parallax="-2.2">
-        <img src="assets/dt-poster-gold-ring.webp" alt="Poster concert Đan Trường 30 năm Dấu ấn Thanh xuân">
-      </figure>
-      <div class="label hero-label" data-sc-cue="0 0.82 0">
-        <p class="label-title">Designer và video editor</p>
-        <dl>
-          <dt>Nơi làm việc</dt><dd>TP. Hồ Chí Minh</dd>
-          <dt>Nhận</dt><dd>Phim quảng cáo, key visual, nhận diện</dd>
-          <dt>Trong khung</dt><dd>Salacia Villas, cảnh quan. Poster Đan Trường 30 năm</dd>
-        </dl>
-      </div>
+  <!-- 1 · Mở: dải thẻ xoay 3D, thẻ giữa phát video -->
+  <section id="mo-dau" class="sc-section cf-sec" data-sc-act="flow" data-sc-drift="#0e0c0b" data-tl="Mở đầu">
+    <div class="cf" id="cf" role="region" aria-roledescription="carousel" aria-label="Tác phẩm nổi bật, tự động xoay">
+      <div class="cf-stage" id="cfStage"></div>
+      <button class="cf-nav cf-prev" id="cfPrev" aria-label="Tác phẩm trước"></button>
+      <button class="cf-nav cf-next" id="cfNext" aria-label="Tác phẩm tiếp theo"></button>
     </div>
+    <div class="cf-info" aria-live="polite">
+      <span class="badge" id="cfBadge"></span>
+      <h1 class="cf-title" id="cfTitle"></h1>
+      <p class="cf-desc" id="cfDesc"></p>
+      <div class="cf-actions">
+        <button class="btn" id="cfPlay">Xem phim</button>
+        <button class="btn btn--ghost" id="cfProject">Mở dự án</button>
+      </div>
+      <ol class="cf-dots" id="cfDots" aria-label="Chọn tác phẩm"></ol>
+    </div>
+    <p class="cf-sign"><span>Trương Công Quốc</span> Designer và video editor, TP. Hồ Chí Minh</p>
   </section>
 
-  <!-- 2 · Video ngắn: trượt ngang -->
-  <section id="video-ngan" data-sc-act="pan" data-sc-span="3.6" data-sc-drift="#12100e" data-tl="Video ngắn">
-    <div data-sc-stage>
-      <div class="rail" data-sc-pan="0.04" id="shortRail">
-        <div class="rail-lead">
-          <h2 class="sec-title">Video ngắn</h2>
-          <p>Bản dọc 9:16 cho mạng xã hội. Trỏ chuột để xem, bấm để nghe tiếng.</p>
-        </div>
-        <!-- thẻ video do page.js dựng từ data.js -->
-        <p class="rail-end">Phần tiếp theo, bạn là người cầm bàn tua.</p>
-      </div>
+  <!-- 2 · Hàng thẻ trượt ngang có mũi tên -->
+  <section id="video-ngan" class="sc-section rows" data-sc-act="flow" data-sc-drift="#12100e" data-tl="Video ngắn">
+    <div class="row-block" data-row="short">
+      <div class="row-head"><div><p class="kicker">Video dọc 9:16</p><h2>Video ngắn</h2></div>
+        <div class="row-ctl"><a class="text-link" href="#phim">Xem tất cả</a><button class="arrow" data-dir="-1" aria-label="Xem video trước"></button><button class="arrow" data-dir="1" aria-label="Xem video tiếp"></button></div></div>
+      <div class="row-rail" id="railShort"></div>
+    </div>
+    <div class="row-block" data-row="bds">
+      <div class="row-head"><div><p class="kicker">Bất động sản</p><h2>Lucas và Salacia</h2></div>
+        <div class="row-ctl"><button class="arrow" data-dir="-1" aria-label="Xem video trước"></button><button class="arrow" data-dir="1" aria-label="Xem video tiếp"></button></div></div>
+      <div class="row-rail" id="railBds"></div>
     </div>
   </section>
 
@@ -86,36 +81,38 @@
     </div>
   </section>
 
-  <!-- 4 · Phim ngang: mở bằng đường cắt -->
-  <section id="phim" class="sc-section films" data-sc-act="flow" data-sc-drift="#141110" data-tl="Phim ngang">
-    <div class="sc-wrap">
-      <h2 class="sec-title" data-sc-in>Phim ngang</h2>
-      <div class="film-big" id="filmBig"></div>
-      <h3 class="sub-title" data-sc-in>Lưu trữ phim dọc</h3>
-      <div class="archive" id="archive" data-sc-in data-sc-stagger="50"></div>
+  <!-- 4 · Phim ngang -->
+  <section id="phim" class="sc-section rows" data-sc-act="flow" data-sc-drift="#141110" data-tl="Phim ngang">
+    <div class="row-block">
+      <div class="row-head"><div><p class="kicker">Ngang 16:9</p><h2>Phim ngang</h2></div></div>
+      <div class="row-rail row-rail--wide" id="railWide"></div>
     </div>
   </section>
 
-  <!-- 5 · Poster: trượt ngang ở khổ poster -->
-  <section id="poster" data-sc-act="pan" data-sc-span="3.4" data-sc-drift="#17120e" data-tl="Poster">
-    <div data-sc-stage>
-      <div class="rail rail--poster" data-sc-pan="0.04" id="posterRail">
-        <div class="rail-lead">
-          <h2 class="sec-title">Poster</h2>
-          <p>Đan Trường 30 năm Dấu ấn Thanh xuân. Bộ poster bán vé, teaser và vé.</p>
-        </div>
-        <p class="rail-end"><button class="label-link" data-open-project="dan-truong">Mở cả bộ 12 ấn phẩm</button></p>
+  <!-- 5 · Poster -->
+  <section id="poster" class="sc-section rows" data-sc-act="flow" data-sc-drift="#17120e" data-tl="Poster">
+    <div class="row-block">
+      <div class="row-head"><div><p class="kicker">Đan Trường 30 năm Dấu ấn Thanh xuân</p><h2>Poster và vé</h2></div>
+        <div class="row-ctl"><button class="text-link" data-open-project="dan-truong">Xem tất cả</button><button class="arrow" data-dir="-1" aria-label="Xem poster trước"></button><button class="arrow" data-dir="1" aria-label="Xem poster tiếp"></button></div></div>
+      <div class="row-rail" id="railPoster"></div>
+    </div>
+  </section>
+
+  <!-- 6 · Lưới 3D nghiêng: mỗi ô là một dự án -->
+  <section id="du-an" class="sc-section mosaic-sec" data-sc-act="flow" data-sc-drift="#110f0d" data-tl="Dự án">
+    <div class="mosaic-wrap">
+      <div class="mosaic-intro">
+        <span class="badge">Dự án</span>
+        <h2>Mỗi ô là một dự án trọn bộ.</h2>
+        <p>Rê chuột để xem khung hình, bấm để mở toàn bộ ấn phẩm và video của dự án.</p>
+        <a class="btn btn--ghost" href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener">Xem thêm trên Behance</a>
       </div>
+      <div class="mosaic-cube" id="cube"><div class="mosaic" id="mosaic"></div></div>
     </div>
-  </section>
-
-  <!-- 6 · Bộ sưu tập dự án -->
-  <section id="du-an" class="sc-section collection" data-sc-act="flow" data-sc-drift="#110f0d" data-tl="Dự án">
-    <div class="sc-wrap">
-      <h2 class="sec-title" data-sc-in>Dự án</h2>
-      <div class="coll" id="coll"></div>
-      <h3 class="sub-title" data-sc-in>Animation và Behance</h3>
-      <ul class="more-list" id="moreList" data-sc-in data-sc-stagger="40"></ul>
+    <div class="row-block more-block">
+      <div class="row-head"><div><p class="kicker">Animation và Behance</p><h2>Thêm tác phẩm</h2></div>
+        <div class="row-ctl"><button class="arrow" data-dir="-1" aria-label="Trước"></button><button class="arrow" data-dir="1" aria-label="Tiếp"></button></div></div>
+      <div class="row-rail" id="railMore"></div>
     </div>
   </section>
 
@@ -154,8 +151,8 @@
   <article id="projectBody"></article>
 </dialog>
 
-<script src="data.js?v=7"></script>
-<script src="scrollcraft.js?v=7"></script>
-<script src="page.js?v=7"></script>
+<script src="data.js?v=8"></script>
+<script src="scrollcraft.js?v=8"></script>
+<script src="page.js?v=8"></script>
 </body>
 </html>

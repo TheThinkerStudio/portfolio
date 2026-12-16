@@ -46,78 +46,144 @@ const media = f => f.src
   ? `<video src="${f.src}" poster="${f.poster}" muted loop playsinline preload="none"></video>`
   : `<img src="${thumb(f.id)}" alt="" loading="lazy" onerror="this.remove()">`;
 
-/* ---------- 2 · dải video ngắn: clip chạy trực tiếp trên trang ---------- */
-const local = FILMS_V.filter(f => f.full && !/salacia-duan/.test(f.full));
-const driveOnly = FILMS_V.filter(f => !f.full);
-const rail = $("#shortRail"), railEnd = rail.querySelector(".rail-end");
-local.forEach((f, i) => {
-  const b = document.createElement("button");
-  b.className = "vc"; b.style.setProperty("--i", i + 1);
-  b.setAttribute("aria-label", `Xem ${f.t}`);
-  b.innerHTML = `<span class="media">${media(f)}<span class="play" aria-hidden="true"></span></span>${label(f.t, [["Khách hàng", clientOf(f.c)], ["Định dạng", "Dọc 9:16"]])}`;
-  hoverPlay(b, f);
-  b.onclick = () => openFilm(f, true);
-  rail.insertBefore(b, railEnd);
+/* ---------- 1 · dải thẻ xoay 3D (coverflow) ---------- */
+const P = slug => PROJECTS.find(p => p.slug === slug);
+const byFull = n => FILMS_V.find(f => f.full && f.full.includes(n));
+const FEAT = [
+  { f: byFull("salacia-canhquan"), proj: "salacia", badge: "Bất động sản", desc: "Video dọc giới thiệu cảnh quan dự án biệt thự Salacia Villas, quay flycam và cận cảnh." },
+  { f: byFull("ke-mao-danh"), proj: "thinker", badge: "Motion graphic", desc: "Motion graphic kể chuyện với mặt nạ vàng và nhân vật vẽ tay trên nền tối." },
+  { f: byFull("mrdee-applewatch"), proj: "mrdee", badge: "Video sản phẩm", desc: "Video quảng cáo ngắn cho dịch vụ sửa chữa thiết bị Apple của MR DEE." },
+  { img: "assets/dt-poster-gold-ring.webp", t: "Đan Trường 30 năm", proj: "dan-truong", badge: "Poster concert", desc: "Bộ poster bán vé, teaser và vé Gold, Titan, Silver cho live concert kỷ niệm 30 năm ca hát." },
+  { f: byFull("lucas-bds3"), proj: "lucas", badge: "Bất động sản", desc: "Video giới thiệu dự án căn hộ cho Lucas Real Estate." },
+  { f: byFull("obsbot"), proj: "mrdee", badge: "Video sản phẩm", desc: "Video giới thiệu webcam Obsbot cho kênh bán hàng của MR DEE." },
+  { f: byFull("chon-bo-do"), proj: "minimal-studio", badge: "Nội dung thời trang", desc: "Video phối đồ nam tối giản cho kênh Minimal Studio." },
+].filter(x => x.f || x.img);
+const cfStage = $("#cfStage"), dots = $("#cfDots");
+let cur = 0, timer;
+FEAT.forEach((x, i) => {
+  const card = document.createElement("article");
+  card.className = "cf-card";
+  const inner = x.img
+    ? `<img src="${x.img}" alt="">`
+    : `<video src="${x.f.src}" poster="${x.f.poster}" muted loop playsinline preload="metadata"></video>`;
+  card.innerHTML = `<button type="button" aria-label="Hiển thị ${esc(x.t || x.f.t)}">${inner}<span class="cf-tag">${esc(x.badge)}</span></button>`;
+  card.firstElementChild.onclick = () => (i === cur ? playFeat() : go(i));
+  cfStage.appendChild(card);
+  const d = document.createElement("li");
+  d.innerHTML = `<button aria-label="Tác phẩm ${i + 1}"></button>`;
+  d.firstElementChild.onclick = () => go(i);
+  dots.appendChild(d);
 });
+function layoutCf() {
+  const n = FEAT.length, w = innerWidth, narrow = w < 760, step = narrow ? w * 0.42 : Math.min(330, w * 0.22);
+  [...cfStage.children].forEach((c, i) => {
+    let off = i - cur; if (off > n / 2) off -= n; if (off < -n / 2) off += n;
+    const a = Math.abs(off), hidden = a > (narrow ? 1 : 2);
+    c.style.setProperty("--x", off * step + "px");
+    c.style.setProperty("--ry", -off * 24 + "deg");
+    c.style.setProperty("--s", Math.max(0.6, 1 - a * 0.16));
+    c.style.setProperty("--o", hidden ? 0 : 1 - a * 0.29);
+    c.style.setProperty("--b", 1 - a * 0.14);
+    c.style.zIndex = 10 - a;
+    c.classList.toggle("on", off === 0);
+    c.setAttribute("aria-hidden", hidden);
+    c.style.pointerEvents = hidden ? "none" : "auto";
+    const v = c.querySelector("video");
+    if (v) { if (off === 0 && !still) v.play().catch(() => {}); else v.pause(); }
+  });
+  [...dots.children].forEach((d, i) => d.firstElementChild.setAttribute("aria-current", i === cur));
+  const x = FEAT[cur];
+  $("#cfBadge").textContent = x.badge;
+  $("#cfTitle").textContent = x.t || x.f.t;
+  $("#cfDesc").textContent = x.desc;
+}
+const go = i => { cur = (i + FEAT.length) % FEAT.length; layoutCf(); restart(); };
+const restart = () => { clearInterval(timer); if (!still) timer = setInterval(() => go(cur + 1), 5200); };
+const playFeat = () => { const x = FEAT[cur]; x.img ? openProject(x.proj) : openFilm(x.f, true); };
+$("#cfPrev").onclick = () => go(cur - 1);
+$("#cfNext").onclick = () => go(cur + 1);
+$("#cfPlay").onclick = playFeat;
+$("#cfProject").onclick = () => openProject(FEAT[cur].proj);
+$("#cf").addEventListener("mouseenter", () => clearInterval(timer));
+$("#cf").addEventListener("mouseleave", restart);
+$("#cf").addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+let sx = null;
+$("#cf").addEventListener("touchstart", e => (sx = e.touches[0].clientX), { passive: true });
+$("#cf").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+addEventListener("resize", layoutCf);
+layoutCf(); restart();
 
-/* ---------- 4 · phim ngang + lưu trữ ---------- */
-const big = $("#filmBig");
-FILMS_H.forEach((f, i) => {
+/* ---------- 2 · hàng thẻ trượt ngang có mũi tên ---------- */
+function filmCard(f, ratio) {
   const b = document.createElement("button");
-  b.className = "fb" + (i % 2 ? " fb--trail" : "");
-  b.innerHTML = `<span class="media" data-sc-reveal="${i % 2 ? "right" : "left"}" data-sc-reveal-at="0.08 0.5">${media(f)}<span class="play" aria-hidden="true"></span></span>
-    ${label(f.t, [["Khách hàng", clientOf(f.c)], ["Định dạng", "Ngang 16:9"], ["Xem", "Bấm để mở phim"]])}`;
+  b.className = "rc rc--" + ratio;
+  b.innerHTML = `<span class="media">${media(f)}<span class="play" aria-hidden="true"></span></span>
+    <span class="rc-body"><span class="rc-t">${esc(f.t)}</span><span class="rc-meta"><span class="pill">${esc(clientOf(f.c))}</span><span class="pill pill--soft">${ratio === "v" ? "Dọc 9:16" : "Ngang 16:9"}</span></span></span>`;
   hoverPlay(b, f);
-  b.onclick = () => openFilm(f, false);
-  big.appendChild(b);
-});
-const archive = $("#archive");
-driveOnly.forEach(f => {
+  b.onclick = () => openFilm(f, ratio === "v");
+  return b;
+}
+const isBds = f => /Lucas|Salacia|bất động sản/i.test(f.t + f.c);
+FILMS_V.filter(f => !isBds(f)).forEach(f => $("#railShort").appendChild(filmCard(f, "v")));
+FILMS_V.filter(isBds).forEach(f => $("#railBds").appendChild(filmCard(f, "v")));
+FILMS_H.forEach(f => $("#railWide").appendChild(filmCard(f, "h")));
+const dt = P("dan-truong");
+dt.items.filter(it => it.type === "img").forEach(it => {
   const b = document.createElement("button");
-  b.className = "ar";
-  b.innerHTML = `<span class="media">${media(f)}<span class="play" aria-hidden="true"></span></span>${label(f.t, [["Khách hàng", clientOf(f.c)], ["Định dạng", "Dọc 9:16"]])}`;
-  hoverPlay(b, f);
-  b.onclick = () => openFilm(f, true);
-  archive.appendChild(b);
-});
-
-/* ---------- 5 · dải poster ---------- */
-const dt = PROJECTS.find(p => p.slug === "dan-truong");
-const pRail = $("#posterRail"), pEnd = pRail.querySelector(".rail-end");
-dt.items.filter(it => it.type === "img").forEach((it, i) => {
-  const b = document.createElement("button");
-  b.className = "pc" + (/Vé/.test(it.cap) ? " pc--ticket" : "");
-  b.style.setProperty("--i", i + 1);
-  b.innerHTML = `<span class="pc-art" data-sc-tilt="6"><img src="${it.src}" alt="${esc(it.cap)}" loading="lazy"></span>${label(it.cap, [["Dự án", "Đan Trường 30 năm"], ["Năm", dt.year]])}`;
+  b.className = "rc rc--p" + (/Vé/.test(it.cap) ? " rc--ticket" : "");
+  b.innerHTML = `<span class="media media--contain"><img src="${it.src}" alt="${esc(it.cap)}" loading="lazy"></span>
+    <span class="rc-body"><span class="rc-t">${esc(it.cap)}</span><span class="rc-meta"><span class="pill">Đan Trường</span><span class="pill pill--soft">${dt.year}</span></span></span>`;
   b.onclick = () => show(`<div><img src="${it.src}" alt="${esc(it.cap)}"><p class="cap">${esc(it.cap)}</p></div>`);
-  pRail.insertBefore(b, pEnd);
+  $("#railPoster").appendChild(b);
+});
+[...ANIM, ...BEHANCE.map(x => ({ ...x, kind: "be" }))].forEach(a => {
+  const ext = a.kind === "be";
+  const el = document.createElement(ext ? "a" : "button");
+  el.className = "rc rc--h";
+  if (ext) { el.href = a.href; el.target = "_blank"; el.rel = "noopener"; }
+  const img = a.img || thumb(a.id);
+  el.innerHTML = `<span class="media"><img src="${img}" alt="" loading="lazy" onerror="this.remove()"></span>
+    <span class="rc-body"><span class="rc-t">${esc(a.t)}</span><span class="rc-meta"><span class="pill">${esc(a.c)}</span><span class="pill pill--soft">${ext ? "Behance" : a.kind === "project" ? "Dự án" : "Phim"}</span></span></span>`;
+  if (!ext) el.onclick = () => a.kind === "project" ? openProject(a.slug) : show(drivePlayer(a.id, `${a.t}, ${a.c}`));
+  $("#railMore").appendChild(el);
+});
+document.querySelectorAll(".row-block").forEach(block => {
+  const rail = block.querySelector(".row-rail");
+  block.querySelectorAll(".arrow").forEach(btn => (btn.onclick = () => rail.scrollBy({ left: +btn.dataset.dir * rail.clientWidth * 0.8, behavior: still ? "auto" : "smooth" })));
+  const sync = () => {
+    const [prev, next] = block.querySelectorAll(".arrow");
+    if (prev) prev.disabled = rail.scrollLeft < 4;
+    if (next) next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4;
+  };
+  rail.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); setTimeout(sync, 300);
 });
 
-/* ---------- 6 · bộ sưu tập dự án ---------- */
-const coll = $("#coll");
-PROJECTS.filter(p => !p.hidden).forEach((pr, i) => {
-  const b = document.createElement("button");
-  b.className = "obj";
-  const cover = pr.coverClip
-    ? `<video src="${pr.coverClip}" poster="${pr.cover}" muted loop playsinline preload="none"></video>`
-    : `<img src="${pr.cover}" alt="" loading="lazy" onerror="this.remove()">`;
-  b.innerHTML = `<span class="obj-art" data-sc-tilt="5" style="--bg:url('${pr.cover}')">${cover}</span>
-    ${label(pr.title, [["Khách hàng", pr.client], ["Hạng mục", pr.tags], ["Năm", pr.year], ["Số bài", String(pr.items.length)]])}`;
-  const v = b.querySelector("video");
-  if (v && finePointer && !still) { b.onmouseenter = () => v.play().catch(() => {}); b.onmouseleave = () => v.pause(); }
-  b.onclick = () => openProject(pr.slug);
-  coll.appendChild(b);
+/* ---------- 6 · lưới 3D nghiêng ---------- */
+const mosaic = $("#mosaic"), cube = $("#cube");
+PROJECTS.filter(p => !p.hidden).slice(0, 9).forEach(pr => {
+  const t = document.createElement("button");
+  t.className = "tile3";
+  t.setAttribute("aria-label", `${pr.title}, ${pr.items.length} bài`);
+  const vid = pr.coverClip ? `<video src="${pr.coverClip}" poster="${pr.cover}" muted loop playsinline preload="none"></video>` : "";
+  t.innerHTML = `<span class="tile3-face" style="--bg:url('${pr.cover}')"><img src="${pr.cover}" alt="" loading="lazy" onerror="this.remove()">${vid}<span class="tile3-kicker">${pr.items.length} bài</span><span class="tile3-label">${esc(pr.title)}</span></span>`;
+  const v = t.querySelector("video");
+  if (finePointer && !still) {
+    t.addEventListener("mouseenter", () => { t.classList.add("hold"); v && v.play().catch(() => {}); });
+    t.addEventListener("mouseleave", () => { t.classList.remove("hold"); v && v.pause(); });
+  }
+  t.onclick = () => openProject(pr.slug);
+  mosaic.appendChild(t);
 });
-const moreList = $("#moreList");
-[...ANIM, ...BEHANCE.map(x => ({ ...x, kind: "be" }))].forEach(a => {
-  const li = document.createElement("li");
-  const ext = a.kind === "be";
-  li.innerHTML = ext
-    ? `<a href="${a.href}" target="_blank" rel="noopener"><span class="t">${esc(a.t)}</span><span class="k">${esc(a.c)}</span><span class="g">Behance</span></a>`
-    : `<button><span class="t">${esc(a.t)}</span><span class="k">${esc(a.c)}</span><span class="g">${a.kind === "project" ? "Dự án" : "Phim"}</span></button>`;
-  if (!ext) li.firstElementChild.onclick = () => a.kind === "project" ? openProject(a.slug) : show(drivePlayer(a.id, `${a.t}, ${a.c}`));
-  moreList.appendChild(li);
-});
+if (finePointer && !still) {
+  const wrap = $(".mosaic-wrap");
+  wrap.addEventListener("mousemove", e => {
+    const r = cube.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    cube.style.setProperty("--ry", -8 + px * 10 + "deg");
+    cube.style.setProperty("--rx", 6 - py * 8 + "deg");
+  });
+  wrap.addEventListener("mouseleave", () => { cube.style.removeProperty("--ry"); cube.style.removeProperty("--rx"); });
+}
 document.querySelectorAll("[data-open-project]").forEach(b => (b.onclick = () => openProject(b.dataset.openProject)));
 
 /* ---------- trang chi tiết dự án ---------- */
