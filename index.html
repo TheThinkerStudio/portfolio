@@ -1,153 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trương Công Quốc — Designer & Video Editor</title>
-<meta name="description" content="Portfolio của Trương Công Quốc: dựng video quảng cáo, motion, key visual sự kiện và nhận diện thương hiệu tại TP. Hồ Chí Minh.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trương Công Quốc, designer và video editor</title>
+<meta name="description" content="Bộ sưu tập phim và thiết kế của Trương Công Quốc: video quảng cáo, bất động sản, sản phẩm, poster concert và nhận diện thương hiệu tại TP. Hồ Chí Minh.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23141110'/><circle cx='16' cy='16' r='5' fill='%23e2b86b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="scrollcraft.css?v=7">
+<link rel="stylesheet" href="site.css?v=7">
 </head>
 <body>
 
-<div class="slate" id="slate" aria-hidden="true">
-  <div class="bar top"></div><div class="bar bottom"></div>
-  <div class="count" id="count">3</div>
-</div>
+<div class="sc-grain" aria-hidden="true"></div>
 
-<nav class="nav" aria-label="Chính">
-  <a class="mark" href="#top">TCQ</a>
-  <ul>
-    <li><a href="#phim">Phim</a></li>
-    <li><a href="#du-an">Dự án</a></li>
-    <li><a href="#animation">Animation</a></li>
-    <li><a href="#ve-minh">Về mình</a></li>
-    <li><button class="pill" data-contact>Liên hệ</button></li>
-  </ul>
-</nav>
-
-<aside class="contact-panel" id="contactPanel" aria-hidden="true" aria-label="Liên hệ">
-  <button class="close" id="closeContact" aria-label="Đóng">×</button>
-  <h2>Cùng làm một dự án?</h2>
-  <p class="muted">Gửi brief, thời gian và ngân sách dự kiến, mình sẽ phản hồi sớm.</p>
-  <a class="row" href="mailto:truongcongquoc3d@gmail.com"><span>Email</span>truongcongquoc3d@gmail.com</a>
-  <a class="row" href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener"><span>Behance</span>behance.net/Qsctrg</a>
-  <a class="btn" href="mailto:truongcongquoc3d@gmail.com?subject=H%E1%BB%A3p%20t%C3%A1c%20d%E1%BB%B1%20%C3%A1n">Gửi brief qua email</a>
-</aside>
-<div class="scrim" id="scrim"></div>
-
-<header class="hero wrap" id="top">
-  <div class="hero-text">
-    <p class="role">Designer & Video Editor, TP. Hồ Chí Minh</p>
-    <h1>Hình ảnh khiến người ta dừng lại. <em>Đoạn dựng khiến người ta xem tới cuối.</em></h1>
-    <p class="lead">Mình là Trương Công Quốc, dựng video quảng cáo, recap sự kiện, motion logo và thiết kế key visual, bộ nhận diện cho thương hiệu.</p>
-    <div class="hero-actions">
-      <button class="btn" id="playReel">Xem showreel</button>
-      <button class="btn ghost" data-contact>Làm việc cùng mình</button>
-    </div>
-    <dl class="stats" id="stats"></dl>
-  </div>
-
-  <div class="feature">
-    <div class="reels" id="reels"></div>
-    <div class="feature-cap" aria-hidden="true">
-      <span class="rec">REC</span><span id="tc">00:00:00:00</span><span id="clipName"></span>
-    </div>
-  </div>
+<header class="bar">
+  <a class="mark" href="#top">Trương Công Quốc</a>
+  <a class="bar-link" href="#lien-he">Liên hệ</a>
 </header>
 
-<main>
-  <section id="phim" class="wrap">
-    <div class="head">
-      <h2>Phim gần đây</h2>
-      <div class="tabs" role="tablist" aria-label="Lọc video">
-        <button role="tab" aria-selected="true" data-filter="all">Tất cả</button>
-        <button role="tab" aria-selected="false" data-filter="h">Ngang</button>
-        <button role="tab" aria-selected="false" data-filter="v">Dọc</button>
+<main id="top">
+
+  <!-- 1 · Mở: lớp nền, tên, video, poster trượt với tốc độ khác nhau -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.7" data-sc-drift="#0e0c0b" data-tl="Mở đầu">
+    <div data-sc-stage>
+      <div class="hero-bed" data-sc-parallax="-0.5" aria-hidden="true">
+        <video src="assets/prev-salacia-canhquan.mp4" poster="assets/poster-salacia-canhquan.jpg" muted loop playsinline autoplay></video>
+      </div>
+      <h1 class="hero-name"><span>Trương</span><span>Công Quốc</span></h1>
+      <figure class="hero-subject" data-sc-parallax="-1.3">
+        <video src="assets/prev-salacia-canhquan.mp4" poster="assets/poster-salacia-canhquan.jpg" muted loop playsinline autoplay></video>
+      </figure>
+      <figure class="hero-front" data-sc-parallax="-2.2">
+        <img src="assets/dt-poster-gold-ring.webp" alt="Poster concert Đan Trường 30 năm Dấu ấn Thanh xuân">
+      </figure>
+      <div class="label hero-label" data-sc-cue="0 0.82 0">
+        <p class="label-title">Designer và video editor</p>
+        <dl>
+          <dt>Nơi làm việc</dt><dd>TP. Hồ Chí Minh</dd>
+          <dt>Nhận</dt><dd>Phim quảng cáo, key visual, nhận diện</dd>
+          <dt>Trong khung</dt><dd>Salacia Villas, cảnh quan. Poster Đan Trường 30 năm</dd>
+        </dl>
       </div>
     </div>
-    <ol class="film-list" id="filmList"></ol>
-    <div class="vgrid" id="vGrid"></div>
   </section>
 
-  <section id="ve-minh" class="wrap about">
-    <div class="about-media"><video src="assets/hero-mask.mp4" poster="assets/hero-mask.jpg" muted loop playsinline autoplay></video></div>
-    <div>
-      <h2>Mình là Quốc</h2>
-      <p>Mình làm thiết kế đồ hoạ và dựng phim tại TP. Hồ Chí Minh. Công việc trải từ poster concert, màn LED sự kiện, bộ nhận diện thương hiệu đến video quảng cáo bất động sản, video sản phẩm và recap sự kiện.</p>
-      <p>Mình thích những sản phẩm có nhịp rõ ràng: khung đầu đủ đẹp để người xem dừng lại, câu chuyện đủ chặt để họ xem đến khung cuối.</p>
-      <dl class="stats" id="stats2"></dl>
+  <!-- 2 · Video ngắn: trượt ngang -->
+  <section id="video-ngan" data-sc-act="pan" data-sc-span="3.6" data-sc-drift="#12100e" data-tl="Video ngắn">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04" id="shortRail">
+        <div class="rail-lead">
+          <h2 class="sec-title">Video ngắn</h2>
+          <p>Bản dọc 9:16 cho mạng xã hội. Trỏ chuột để xem, bấm để nghe tiếng.</p>
+        </div>
+        <!-- thẻ video do page.js dựng từ data.js -->
+        <p class="rail-end">Phần tiếp theo, bạn là người cầm bàn tua.</p>
+      </div>
     </div>
   </section>
 
-  <section id="dich-vu" class="wrap">
-    <div class="head"><h2>Làm việc cùng mình</h2></div>
-    <div class="services">
-      <article>
-        <span class="kind">Video</span>
-        <h3>Dựng video quảng cáo</h3>
-        <p>TVC, video sản phẩm, bất động sản, recap sự kiện, bản ngang và dọc cho mạng xã hội.</p>
-        <button class="link" data-contact>Nhận báo giá</button>
-      </article>
-      <article>
-        <span class="kind">Sự kiện</span>
-        <h3>Key visual & ấn phẩm sự kiện</h3>
-        <p>Poster bán vé, vé, màn LED, standee, backdrop và bộ social post đồng bộ.</p>
-        <button class="link" data-contact>Nhận báo giá</button>
-      </article>
-      <article>
-        <span class="kind">Thương hiệu</span>
-        <h3>Nhận diện thương hiệu</h3>
-        <p>Logo, nhân vật, bao bì, đồng phục và brand guideline cho thương hiệu mới.</p>
-        <button class="link" data-contact>Nhận báo giá</button>
-      </article>
+  <!-- 3 · Cao trào: cuộn chuột tua flycam Salacia -->
+  <section id="tua" class="peak" data-sc-act="scrub" data-sc-span="2.9" data-sc-dwell="0.32" data-sc-drift="#0b0a09" data-tl="Salacia, tua">
+    <div data-sc-stage>
+      <div class="peak-frame">
+        <img class="sc-stage__poster" src="assets/scrub-salacia-poster.jpg" alt="">
+        <video data-sc-scrub data-sc-src="assets/scrub-salacia.mp4" data-sc-src-mobile="assets/scrub-salacia-m.mp4" muted playsinline aria-label="Flycam dự án Salacia Villas, tua theo thao tác cuộn"></video>
+      </div>
+      <div class="peak-read" aria-hidden="true">
+        <span class="peak-tc" id="peakTc">00:00:00:00</span>
+        <span class="peak-bar"><i id="peakFill"></i></span>
+      </div>
+      <div class="label peak-label" data-sc-cue="0.04 0.96">
+        <p class="label-title">Salacia Villas, tổng quan dự án</p>
+        <dl>
+          <dt>Khách hàng</dt><dd>Hạ tầng Salacia Villas</dd>
+          <dt>Định dạng</dt><dd>Video dọc 9:16, 26 giây</dd>
+          <dt>Năm</dt><dd>2026</dd>
+        </dl>
+        <button class="label-link" data-open-project="salacia">Xem cả 4 phim</button>
+      </div>
     </div>
   </section>
 
-  <section id="du-an" class="wrap">
-    <div class="head">
-      <h2>Dự án</h2>
-      <p>Mỗi dự án gồm toàn bộ ấn phẩm và video đã làm. Bấm vào để mở.</p>
+  <!-- 4 · Phim ngang: mở bằng đường cắt -->
+  <section id="phim" class="sc-section films" data-sc-act="flow" data-sc-drift="#141110" data-tl="Phim ngang">
+    <div class="sc-wrap">
+      <h2 class="sec-title" data-sc-in>Phim ngang</h2>
+      <div class="film-big" id="filmBig"></div>
+      <h3 class="sub-title" data-sc-in>Lưu trữ phim dọc</h3>
+      <div class="archive" id="archive" data-sc-in data-sc-stagger="50"></div>
     </div>
-    <div class="projects" id="projects"></div>
   </section>
 
-  <section id="animation" class="wrap">
-    <div class="head">
-      <h2>Animation & Behance</h2>
-      <p>Sách AR, hoạt hình 2D, thiết kế nhân vật và các dự án khác trên Behance.</p>
+  <!-- 5 · Poster: trượt ngang ở khổ poster -->
+  <section id="poster" data-sc-act="pan" data-sc-span="3.4" data-sc-drift="#17120e" data-tl="Poster">
+    <div data-sc-stage>
+      <div class="rail rail--poster" data-sc-pan="0.04" id="posterRail">
+        <div class="rail-lead">
+          <h2 class="sec-title">Poster</h2>
+          <p>Đan Trường 30 năm Dấu ấn Thanh xuân. Bộ poster bán vé, teaser và vé.</p>
+        </div>
+        <p class="rail-end"><button class="label-link" data-open-project="dan-truong">Mở cả bộ 12 ấn phẩm</button></p>
+      </div>
     </div>
-    <ul class="res-list" id="resList"></ul>
-    <button class="more" id="moreRes">Xem thêm</button>
   </section>
 
-  <section class="wrap cta">
-    <h2>Có dự án cần hình ảnh hoặc video?</h2>
-    <button class="btn" data-contact>Liên hệ mình</button>
+  <!-- 6 · Bộ sưu tập dự án -->
+  <section id="du-an" class="sc-section collection" data-sc-act="flow" data-sc-drift="#110f0d" data-tl="Dự án">
+    <div class="sc-wrap">
+      <h2 class="sec-title" data-sc-in>Dự án</h2>
+      <div class="coll" id="coll"></div>
+      <h3 class="sub-title" data-sc-in>Animation và Behance</h3>
+      <ul class="more-list" id="moreList" data-sc-in data-sc-stagger="40"></ul>
+    </div>
   </section>
+
+  <!-- 7 · Khép: khung liên hệ đặt như một nhãn -->
+  <section id="lien-he" class="close-act" data-sc-act="pin" data-sc-span="1.1" data-sc-drift="#0e0c0b" data-tl="Liên hệ">
+    <div data-sc-stage class="close-stage">
+      <div class="label label--plate" data-sc-cue="0.05">
+        <p class="label-title">Liên hệ</p>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:truongcongquoc3d@gmail.com">truongcongquoc3d@gmail.com</a></dd>
+          <dt>Behance</dt><dd><a href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener">behance.net/Qsctrg</a></dd>
+          <dt>Nhận</dt><dd>Dựng video quảng cáo, recap sự kiện, motion logo, key visual, poster, bộ nhận diện</dd>
+          <dt>Gửi kèm</dt><dd>Brief, thời gian, ngân sách dự kiến</dd>
+        </dl>
+        <a class="plate-cta" href="mailto:truongcongquoc3d@gmail.com?subject=H%E1%BB%A3p%20t%C3%A1c">Liên hệ qua email</a>
+      </div>
+      <footer class="foot"><span>© 2026 Trương Công Quốc</span><span>TP. Hồ Chí Minh</span></footer>
+    </div>
+  </section>
+
 </main>
 
-<footer class="wrap">
-  <span>© 2026 Trương Công Quốc</span>
-  <span class="socials">
-    <a href="https://www.behance.net/Qsctrg" target="_blank" rel="noopener">Behance</a>
-    <a href="mailto:truongcongquoc3d@gmail.com">Email</a>
-  </span>
-</footer>
+<!-- Chữ ký: timeline dựng phim. Mỗi phần là một clip, đầu đọc chạy theo cuộn, bấm clip để nhảy tới. -->
+<nav class="tl" id="tl" aria-label="Mục lục dạng timeline">
+  <span class="tl-tc" id="tlTc" aria-hidden="true">00:00:00:00</span>
+  <div class="tl-track" id="tlTrack"><span class="tl-head" id="tlHead" aria-hidden="true"></span></div>
+</nav>
 
 <dialog id="viewer" aria-label="Xem tác phẩm">
-  <button class="close" data-close aria-label="Đóng">×</button>
-  <div class="stage" id="stage"></div>
+  <button class="x" data-close aria-label="Đóng">×</button>
+  <div class="viewer-stage" id="stage"></div>
 </dialog>
 
 <dialog id="project" class="project-page" aria-label="Chi tiết dự án">
-  <button class="close" data-close aria-label="Đóng">×</button>
+  <button class="x" data-close aria-label="Đóng">×</button>
   <article id="projectBody"></article>
 </dialog>
 
-<script src="data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="scrollcraft.js?v=7"></script>
+<script src="page.js?v=7"></script>
 </body>
 </html>
